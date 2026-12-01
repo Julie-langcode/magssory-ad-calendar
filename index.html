@@ -66,7 +66,7 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
 .ov.on{display:flex}
 .card{background:var(--cream);border-radius:18px;max-width:640px;width:100%;padding:22px 20px;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .card::before{content:"";position:absolute;inset:8px;border:2px dashed var(--s);border-radius:12px;pointer-events:none}
-.x{position:absolute;top:12px;right:14px;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer;z-index:2}
+.x{position:absolute;top:12px;right:14px;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer;z-index:4}
 .chip{font-size:12px;font-weight:700;color:var(--r);letter-spacing:1px;text-transform:uppercase}
 .card h2{margin:4px 0 6px;font-size:24px;padding-right:36px}
 .tag{display:inline-block;background:var(--n);color:#fff;border-radius:10px;padding:2px 10px;font-size:12px;font-weight:700}
@@ -92,20 +92,34 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
 .mfix{font-size:12px;color:var(--g);font-weight:700}
 .ex{font-size:13px;margin-top:9px;line-height:1.4}
 .ex.good{color:var(--g)}.ex.nope{color:var(--r)}
-.res{background:var(--n);color:#fff;border-radius:12px;padding:12px 14px;margin:12px 0}
+.res{background:var(--n);color:#fff;border-radius:12px;padding:12px 14px;margin:12px 0;line-height:1.5}
 .fact{background:#FFF6DE;border:2px dashed var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0;line-height:1.45}
 .foot{text-align:center;margin-top:14px}
 .form label{display:block;font-weight:700;margin:12px 0 4px}
 .form input,.form select{width:100%;padding:10px;border-radius:10px;border:1.5px solid #D8CFBF;font:inherit;background:#fff;color:var(--n)}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--n);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;z-index:80;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--n);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;z-index:80;pointer-events:none;text-align:center}
 .toast.on{opacity:1}
 .flake{position:fixed;top:-20px;z-index:90;pointer-events:none;animation:fall 2.2s linear forwards;color:#fff;text-shadow:0 0 4px var(--s)}
 @keyframes fall{to{transform:translateY(105vh) rotate(240deg);opacity:.2}}
 .sync{font-size:12px;color:var(--r)}
+/* ---- таймер и стартовый экран теста ---- */
+.timer{position:sticky;top:0;z-index:3;background:var(--n);color:#fff;border-radius:12px;padding:9px 14px 10px;margin:12px 0 4px;box-shadow:0 4px 14px rgba(30,45,79,.3)}
+.tm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;flex-wrap:wrap}
+.timer b{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:1px;margin-left:4px}
+.tm-bar{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:6px;overflow:hidden}
+.tm-bar i{display:block;height:100%;background:var(--gold);transition:width .5s linear}
+.timer.warn{background:var(--r);animation:pulse 1s ease-in-out infinite}
+.timer.warn .tm-bar i{background:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(163,38,46,.3)}}
+.startbox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
+.startbox div{background:#fff;border:1.5px dashed var(--s);border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;line-height:1.3}
+.startbox b{display:block;font-size:24px;color:var(--r);margin-bottom:2px}
+.sbl{padding-left:18px;font-size:14px;line-height:1.45;margin:8px 0}.sbl li{margin:5px 0}
 @media(max-width:560px){
  .sheet{padding:30px 14px 20px}h1{font-size:50px}
  .grid{grid-auto-rows:74px;gap:9px}.tile .num{font-size:24px}.tile.big .num{font-size:40px}.tile .dt{font-size:10px}
  .tile .badge{font-size:8px;padding:1px 5px;top:6px;right:6px}
+ .startbox b{font-size:20px}
 }
 </style>
 </head>
@@ -142,6 +156,7 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
     <ul>
       <li><b>Каждый рабочий день в 10:00</b> открывается новое окно. На него нужно около 3 минут.</li>
       <li><b>1 декабря</b> — входной тест, <b>21 декабря</b> — итоговый с теми же 10 вопросами. Цель — 85% верных ответов.</li>
+      <li><b>На каждый тест — не больше 10 минут.</b> Таймер запускается кнопкой «Начать тест» и не останавливается, даже если закрыть окно. Когда время выйдет, засчитаются ответы, которые вы успели дать.</li>
       <li><b>Пропустили окно?</b> Его можно догнать: окна 1-й недели — до 4.12, окна 2-й недели — до 11.12, окна 3-й недели и секретное окно — до 21.12. Потом окно можно только посмотреть с ответами 👀.</li>
       <li><b>Снежинки:</b> ❄️ за ответ и ещё ❄️, если верно больше половины. За входной тест всегда ❄️❄️. За секретное окно 🎁 18.12 — бонусная ❄️.</li>
       <li>По пятницам — <b>«Снежный квиз»</b>, повторение недели.</li>
@@ -173,27 +188,29 @@ const PREVIEW_KEY = 'magia';
 const DEPTS = ['Коммерция','Маркетинг','Закупки','HR','Склад','Логистика','Финслужба и бухгалтерия','R&D','Клиентский сервис','Руководство и другие'];
 const START = '2026-12-01', FINAL_DAY = '2026-12-21', RESULTS_HM = '18:00';
 const REGULAR = 15, SECRET = 16;
+const TEST_SECONDS = 600;   // ← лимит времени на входной и итоговый тест (10 минут)
+const TEST_VER = 2;         // версия вопросов теста
 
 /* ===================== КОНТЕНТ ===================== */
 /* Типы вопросов: one — один ответ (a: индекс), many — несколько (a: [индексы]),
    tf — правда/миф (a: true/false), match — соедини пары (p: [[слева, справа], ...]).
-   Все факты взяты из названий товаров в базе знаний. */
+   Вопросы входного и итогового теста — версия 2 (утверждены заказчиком). */
 const ENTRY = [
- {t:'one',q:'Что такое Magssory Coin (WCH015)?',o:['Беспроводная зарядка','Павербанк','Магнитный кабель','Bluetooth-метка'],a:0,e:'WCH015 Coin — беспроводная зарядка, в базе она в разделе «Беспроводные зарядные устройства».'},
- {t:'one',q:'Для чего нужна Ultima Geo Mini Tag (ACL005)?',o:['Это Bluetooth-метка: помогает найти ключи или сумку','Это зарядка для часов','Это магнитный держатель в машину','Это чехол для наушников'],a:0,e:'ACL005 — Bluetooth-метка (брелок) из семьи Ultima Geo.'},
- {t:'one',q:'Geotag (ACL003) — это…',o:['Кошелёк-кардхолдер','Автокит','Сетевое зарядное устройство','Обложка для паспорта'],a:0,e:'ACL003 — кошелёк-кардхолдер Magssory Geotag.'},
- {t:'one',q:'Для каких телефонов в базе есть кевларовые чехлы Magssory?',o:['Для iPhone и Samsung','Только для iPhone','Только для Samsung','Только для наушников'],a:0,e:'В базе есть «Чехлы цветные кевлар iPhone» и «Чехол кевлар для Samsung».'},
- {t:'one',q:'Какие мощности есть у магнитных кабелей Edge C в базе?',o:['60W и 240W','Только 20W','15W и 30W','100W и 120W'],a:0,e:'CBL011 — Edge C 60W, CBL022 — Edge C 240W.'},
- {t:'one',q:'Сколько устройств сразу заряжает Fold Ultra (WCH083)?',o:['3','1','2','5'],a:0,e:'WCH083 — станция 3 в 1.'},
- {t:'one',q:'Какая мощность у компактного сетевого устройства ACH006?',o:['45 Вт','20 Вт','67 Вт','100 Вт'],a:0,e:'ACH006 — компактное сетевое устройство 45 Вт.'},
- {t:'one',q:'Какие версии павербанка Pride с Qi2 есть в базе?',o:['5K и 10K','Только 5K','Только 20K','10K и 20K'],a:0,e:'PBN012 — Pride 5K с Qi2, PBN022 — Pride 10K с Qi2.'},
- {t:'one',q:'Чем название автокита KIT021 отличается от KIT011 Prime?',o:['В нём есть «с Geo»','В нём есть «Mini»','В нём есть «Ultra»','Ничем, это один товар'],a:0,e:'KIT011 — Автокит Magssory Prime, KIT021 — Автокит Magssory Prime с Geo.'},
- {t:'one',q:'В какой цветовой коллекции есть Disc Ultra Signature Edition (WCH093)?',o:['Бургунди','Лавандовой','Мятной','Оранжевой'],a:0,e:'WCH093 — в разделе «Бургунди», там 12 товаров.'}
+ {t:'one',q:'С каким известным техноблогером Magssory выпустила лимитированную версию дорожного зарядного комплекта?',o:['Артемий Лебедев','Wylsacom','Дмитрий Масуренков','Евгений Понасенков'],a:1,e:'Wylsacom. Лимитированная серия Wylsacom Edition сделана вместе с ним.'},
+ {t:'one',q:'Какие материалы Magssory использует для производства своих премиальных аксессуаров?',o:['Исключительно металл','Только силикон и пластик','Кевлар, сверхпрочная экокожа, аэрокосмический алюминий и магниты класса N52','Стекло и дерево'],a:2,e:'Кевлар, сверхпрочная экокожа, аэрокосмический алюминий и магниты класса N52.'},
+ {t:'one',q:'Сколько месяцев работает магнитная Bluetooth-метка Magssory UFO Magnetic Geo Tag от одной батарейки CR2032?',o:['До 6 месяцев','До 8 месяцев','До 12 месяцев','До 3 месяцев'],a:1,e:'До 8 месяцев от одной батарейки CR2032.'},
+ {t:'one',q:'Какое максимальное количество карт вмещает кошелёк-кардхолдер Geotag Magnetic Flip Wallet от Magssory?',o:['10 карт','4 карты','6 карт','3 карты'],a:2,e:'Geotag Magnetic Flip Wallet вмещает до 6 карт.'},
+ {t:'one',q:'Какую функцию безопасности выполняет кошелёк Magssory с геолокацией помимо отслеживания местоположения?',o:['Уничтожает данные на картах','Автоматически звонит в банк','Защищает карты от несанкционированного считывания сканером','Блокирует телефон при потере'],a:2,e:'Кошелёк защищает карты от несанкционированного считывания сканером.'},
+ {t:'one',q:'Что означает стандарт Qi2, поддерживаемый зарядными станциями Magssory?',o:['Протокол передачи данных','Новый стандарт беспроводной зарядки с улучшенным выравниванием и повышенной эффективностью','Тип разъёма для кабеля','Стандарт защиты от воды'],a:1,e:'Qi2 — новый стандарт беспроводной зарядки: магниты точно выравнивают телефон, и зарядка идёт эффективнее.'},
+ {t:'one',q:'Какой класс магнитов используется в аксессуарах Magssory (чехлы, держатели, зарядные станции)?',o:['N35','N42','N52','N55'],a:2,e:'N52 — сильный класс неодимовых магнитов, он надёжно держит телефон.'},
+ {t:'one',q:'Какая технология беспроводной зарядки используется в новой станции Magssory Disc Ultra Wylsacom Edition?',o:['Qi','Qi2.2','Qi2.2.2','Qi2'],a:1,e:'В Disc Ultra Wylsacom Edition используется Qi2.2.'},
+ {t:'many',q:'Какие технологии из перечисленных используются в экосистеме Magssory?',o:['MagSafe','Find My','Qi2','Lightning'],a:[0,1,2],e:'MagSafe, Find My и Qi2: магнитное крепление, поиск вещей через Локатор и беспроводная зарядка.'},
+ {t:'one',q:'Какова ёмкость аккумулятора Magssory PBN007 и его энергетический запас в ватт-часах?',o:['10000 мАч / 37 Втч','20000 мАч / 74 Втч','25000 мАч / 92 Втч','20000 мАч / 100 Втч'],a:1,e:'PBN007 — 20 000 мАч / 74 Втч.'}
 ];
 
 const WIN = [
- {n:1,d:'2026-12-01',dl:'2026-12-04',title:'Входной тест',game:'Тест',emoji:'🎯',entry:true,
-  intro:'10 вопросов о ключевых товарах. Если чего-то не знаете — это нормально: за три недели разберём всё. За входной тест всегда ❄️❄️.',
+ {n:1,d:'2026-12-01',dl:'2026-12-04',title:'Входной тест',game:'Тест · 10 минут',emoji:'🎯',entry:true,timed:TEST_SECONDS,
+  intro:'Проверим, что вы уже знаете о Magssory: бренд, материалы, технологии и товары. Не знаете ответа — выберите наугад, это нормально: за три недели разберём всё. За входной тест всегда ❄️❄️.',
   q:ENTRY,fact:'21 декабря будет итоговый тест с теми же вопросами. Цель компании — 85% верных ответов.'},
  {n:2,d:'2026-12-02',dl:'2026-12-04',title:'Откуда мы',game:'Выбери все верные + Правда или миф',emoji:'🏠',img:'w02.jpg',
   intro:'С чего начинался Magssory? Вспомним первую линейку и немного истории.',
@@ -303,8 +320,8 @@ const WIN = [
    {t:'one',q:'«У меня Samsung и Galaxy Watch, нужна станция на стол».',o:['WCH017 Йога 3 в 1 для Samsung','WCH016 Йога 3 в 1 для Apple','WCH033 Signature Edition для Apple','ACH005 Сетевое устройство мини'],a:0,e:'Для Samsung — WCH017.'},
    {t:'one',q:'«Нужно зарядить ноутбук в дороге, розетки рядом нет».',o:['PBN007 Внешний аккумулятор для ноутбуков','ACH012 Сетевое 100 Вт','PBN012 Pride 5K','WCH015 Coin'],a:0,e:'Сетевому адаптеру нужна розетка, а аккумулятор для ноутбуков работает без неё.'}
   ],fact:'Хороший совет начинается с вопроса: какой у вас телефон и где будете заряжать?'},
- {n:15,d:'2026-12-21',dl:'2026-12-21',title:'Итоговый тест',game:'Тест',emoji:'🏁',final:true,
-  intro:'Те же 10 вопросов, что 1 декабря. Посмотрим, как выросла магия знаний!',
+ {n:15,d:'2026-12-21',dl:'2026-12-21',title:'Итоговый тест',game:'Тест · 10 минут',emoji:'🏁',final:true,timed:TEST_SECONDS,
+  intro:'Те же 10 вопросов, что 1 декабря, и те же 10 минут. Посмотрим, как выросла магия знаний!',
   q:ENTRY,fact:'Итоги «вход → финал» и самая нарядная ёлка — сегодня после 18:00 здесь же.'}
 ];
 
@@ -345,16 +362,20 @@ function resultsVisible(){ if (ALL_OPEN) return true; const t = nowMsk(); return
 
 /* ===================== ХРАНЕНИЕ ===================== */
 let S = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e){ return {}; } })();
-S.done = S.done || {}; S.pending = S.pending || [];
+S.done = S.done || {}; S.pending = S.pending || []; S.timer = S.timer || {}; S.draft = S.draft || {};
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} };
+/* В режиме проверки сбрасываем результаты теста со старыми вопросами */
+if (PREVIEW) WIN.filter(w=>w.timed).forEach(w=>{ const r=S.done[w.n]; if (r && r.v!==TEST_VER){ delete S.done[w.n]; delete S.timer[w.n]; delete S.draft[w.n]; } });
 
 /* ===================== УТИЛИТЫ ===================== */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const clone = x => JSON.parse(JSON.stringify(x));
+const mmss = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
 function hash(str){ let h = 2166136261; for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h,16777619); } return h>>>0; }
 function rng(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function order(n, key){ const a=[...Array(n).keys()]; const r=rng(hash(key)); for(let i=n-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2600); }
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2800); }
 function snowBurst(){ for(let i=0;i<18;i++){ const f=document.createElement('div'); f.className='flake'; f.textContent='❄'; f.style.left=Math.random()*100+'vw'; f.style.fontSize=(12+Math.random()*16)+'px'; f.style.animationDelay=(Math.random()*.6)+'s'; document.body.appendChild(f); setTimeout(()=>f.remove(),3000); } }
 const pct = x => Math.round((x||0)*100) + '%';
 const totalSnow = () => Object.values(S.done).reduce((s,r)=>s+(r.snow||0),0);
@@ -405,7 +426,8 @@ function renderToday(){
   else if (todayW.length && t.hm<'10:00') msg=`Окно ${label(todayW[0])} откроется сегодня в 10:00`;
   else {
     const open = todayW.filter(w=>!S.done[w.n]);
-    if (open.length){ msg=`Сегодня открыто окно ${label(open[0])} «${esc(open[0].title)}»`; if(open[1]) msg+=` и секретное окно 🎁`; btns=open.map(w=>`<button class="go" data-open="${w.n}">Открыть ${label(w)}</button>`).join(' '); }
+    if (open.length){ msg=`Сегодня открыто окно ${label(open[0])} «${esc(open[0].title)}»`; if(open[1]) msg+=` и секретное окно 🎁`;
+      btns=open.map(w=>`<button class="go" data-open="${w.n}">${w.timed&&S.timer[w.n]?'Продолжить ⏱ ':'Открыть '}${label(w)}</button>`).join(' '); }
     else msg = todayW.length ? 'Сегодняшнее окно пройдено ✨' : 'Сегодня новых окон нет.';
     if (!open.length){ const nx=WIN.filter(w=>w.d>t.d).sort((a,b)=>a.d<b.d?-1:1)[0]; if(nx) msg+=` Следующее откроется ${fmt(nx.d)} в 10:00.`; }
   }
@@ -471,33 +493,62 @@ async function renderTrees(){
 }
 
 /* ===================== ОКНО-КАРТОЧКА ===================== */
-let cur=null;
+let cur=null, tickT=null;
 function blankAns(w){ return w.q.map(q=>q.t==='many'?[]:q.t==='match'?q.p.map(()=>null):null); }
 function rightAns(w){ return w.q.map(q=>q.t==='match'?q.p.map((_,k)=>k):Array.isArray(q.a)?q.a.slice():q.a); }
 function isRight(q,a){
   if (q.t==='one'||q.t==='tf') return a===q.a;
-  if (q.t==='many') return [...(a||[])].sort().join()===[...q.a].sort().join();
-  if (q.t==='match') return (a||[]).every((v,k)=>v===k);
+  if (q.t==='many') return Array.isArray(a) && [...a].sort().join()===[...q.a].sort().join();
+  if (q.t==='match') return Array.isArray(a) && a.length===q.p.length && a.every((v,k)=>v===k);
+  return false;
 }
-function answered(q,a){ if(q.t==='many') return a.length>0; if(q.t==='match') return a.every(v=>v!==null); return a!==null; }
+function answered(q,a){ if(q.t==='many') return Array.isArray(a)&&a.length>0; if(q.t==='match') return Array.isArray(a)&&a.every(v=>v!==null); return a!==null&&a!==undefined; }
+
+/* ---- таймер теста ---- */
+function timeLeft(w){ return S.timer[w.n] ? Math.max(0, w.timed*1000 - (Date.now()-S.timer[w.n])) : w.timed*1000; }
+function timerHTML(){
+  const w=cur.w, left=timeLeft(w), s=Math.ceil(left/1000), n=w.q.filter((q,i)=>answered(q,cur.ans[i])).length;
+  return `<div class="timer${s<=60?' warn':''}" id="tmr" role="timer" aria-live="off"><div class="tm-row"><span>⏱ Осталось<b>${mmss(s)}</b></span><span>Отвечено ${n} из ${w.q.length}</span></div><div class="tm-bar"><i style="width:${(left/(w.timed*1000)*100).toFixed(1)}%"></i></div></div>`;
+}
+function startTick(){ clearInterval(tickT); tickT=setInterval(tick,500); tick(); }
+function tick(){
+  if (!cur || cur.mode!=='play' || !cur.w.timed){ clearInterval(tickT); return; }
+  const w=cur.w, left=timeLeft(w), s=Math.ceil(left/1000), el=$('#tmr');
+  if (el){ el.querySelector('b').textContent=mmss(s); el.querySelector('.tm-bar i').style.width=(left/(w.timed*1000)*100).toFixed(1)+'%'; el.classList.toggle('warn',s<=60); }
+  if (left<=0){ clearInterval(tickT); finalize(w,cur.ans,true); cur.mode='done'; cur.ans=clone(S.done[w.n].ans); draw(); toast('⏱ Время вышло — засчитаны ваши ответы'); }
+}
+function checkTimers(){
+  WIN.forEach(w=>{ if (w.timed && S.timer[w.n] && !S.done[w.n] && timeLeft(w)<=0 && !(cur && cur.w===w)) finalize(w, S.draft[w.n]||blankAns(w), true, true); });
+}
 
 function openWin(n){
   const w=WIN.find(x=>x.n===n); if(!w) return;
   const st=status(w);
   if (st==='locked'){ toast(`Окно откроется ${fmt(w.d)} в 10:00 ✨`); return; }
   const rec=S.done[n];
-  cur={w, mode: rec?'done':(st==='missed'?'missed':'play'), ans: rec?JSON.parse(JSON.stringify(rec.ans)):(st==='missed'?rightAns(w):blankAns(w))};
+  let mode = rec?'done':(st==='missed'?'missed':'play');
+  let ans = rec?clone(rec.ans):(st==='missed'?rightAns(w):(S.draft[n]?clone(S.draft[n]):blankAns(w)));
+  if (mode==='play' && w.timed){
+    if (!S.timer[n]) mode='intro';
+    else if (timeLeft(w)<=0){ finalize(w,ans,true,true); mode='done'; ans=clone(S.done[n].ans); }
+  }
+  cur={w,mode,ans};
   draw(); $('#ov').classList.add('on'); $('#ov').scrollTop=0;
+  if (mode==='play' && w.timed) startTick();
 }
-function closeCard(){ $('#ov').classList.remove('on'); cur=null; }
+function closeCard(){
+  if (cur && cur.mode==='play' && cur.w.timed) toast(`Таймер не останавливается: осталось ${mmss(Math.ceil(timeLeft(cur.w)/1000))}`);
+  clearInterval(tickT); $('#ov').classList.remove('on'); cur=null;
+}
 
 function qHTML(q,i){
   const a=cur.ans[i], review=cur.mode!=='play', key=(S.uid||'x')+'|'+cur.w.n+'|'+i;
   let h=`<div class="qq"><div class="qt">${i+1}. ${esc(q.q)}</div>`;
   if (q.t==='many') h+='<div class="hint">Отметьте все верные варианты</div>';
   if (q.t==='one'||q.t==='many'){
+    const arr=Array.isArray(a)?a:[];
     h+=`<div class="${q.t}">`+order(q.o.length,key).map(j=>{
-      const chosen=q.t==='one'?a===j:(a||[]).includes(j), right=q.t==='one'?q.a===j:q.a.includes(j);
+      const chosen=q.t==='one'?a===j:arr.includes(j), right=q.t==='one'?q.a===j:q.a.includes(j);
       let c='opt'; if(chosen) c+=' sel'; if(review){ if(right) c+=' ok'; else if(chosen) c+=' bad'; }
       return `<button class="${c}" data-q="${i}" data-o="${j}" ${review?'disabled':''}>${esc(q.o[j])}</button>`;
     }).join('')+'</div>';
@@ -507,16 +558,16 @@ function qHTML(q,i){
       return `<button class="${c}" data-q="${i}" data-o="${v?1:0}" ${review?'disabled':''}>${l}</button>`;
     }).join('')+'</div>';
   } else if (q.t==='match'){
-    const ord=order(q.p.length,key);
+    const ord=order(q.p.length,key), arr=Array.isArray(a)?a:[];
     h+=q.p.map((p,k)=>{
-      const v=a[k]; let c=''; if(review) c=v===k?'ok':'bad';
+      const v=arr[k]; let c=''; if(review) c=v===k?'ok':'bad';
       const opts='<option value="">— выберите —</option>'+ord.map(j=>`<option value="${j}" ${v===j?'selected':''}>${esc(q.p[j][1])}</option>`).join('');
       return `<div class="mrow"><span class="ml">${esc(p[0])}</span><select class="${c}" data-q="${i}" data-k="${k}" ${review?'disabled':''}>${opts}</select>${review&&v!==k?`<span class="mfix">✓ ${esc(p[1])}</span>`:''}</div>`;
     }).join('');
   }
   if (review){
     const ok=isRight(q,a);
-    const pre=cur.mode==='done'?(ok?'✅ Верно. ':'❌ Не совсем. '):'💡 ';
+    const pre=cur.mode==='done'?(ok?'✅ Верно. ':(answered(q,a)?'❌ Не совсем. ':'⏱ Нет ответа. ')):'💡 ';
     h+=`<div class="ex ${cur.mode==='done'?(ok?'good':'nope'):''}">${pre}${esc(q.e||'')}</div>`;
   }
   return h+'</div>';
@@ -524,32 +575,64 @@ function qHTML(q,i){
 
 function draw(){
   const w=cur.w, rec=S.done[w.n];
+  const media=`<div class="media${w.img?'':' noimg'}">${w.img?`<img src="img/${w.img}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()">`:''}<div class="emo">${w.emoji}</div></div>`;
   let h=`<button class="x" data-act="close" aria-label="Закрыть">✕</button>
    <div class="chip">${w.n===SECRET?'Секретное окно 🎁':'Окно №'+w.n} · ${fmt(w.d)}</div>
-   <h2>${esc(w.title)}</h2><span class="tag">${esc(w.game)}</span>
-   <div class="media${w.img?'':' noimg'}">${w.img?`<img src="img/${w.img}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()">`:''}<div class="emo">${w.emoji}</div></div>
-   <p class="intro">${esc(w.intro)}</p>`;
+   <h2>${esc(w.title)}</h2><span class="tag">${esc(w.game)}</span>`;
+
+  /* Стартовый экран теста: таймер ещё не запущен */
+  if (cur.mode==='intro'){
+    const mins=Math.round(w.timed/60);
+    h+=media+`<p class="intro">${esc(w.intro)}</p>
+     <div class="startbox"><div><b>${w.q.length}</b>вопросов</div><div><b>${mins}:00</b>минут максимум</div><div><b>${w.entry?'❄️❄️':'❄️+❄️'}</b>${w.entry?'за прохождение':'за ответ и 6+ верных'}</div></div>
+     <ul class="sbl">
+      <li>Таймер запустится, когда вы нажмёте «Начать тест», и <b>не остановится</b>, даже если закрыть окно.</li>
+      <li>Когда время выйдет, тест завершится сам: засчитаются ответы, которые вы успели дать.</li>
+      <li>Нажать «Проверить» можно раньше — как только ответите на все вопросы.</li>
+     </ul>
+     <div class="foot"><button class="btn" data-act="start">Начать тест ⏱</button></div>`;
+    $('#card').innerHTML=h; return;
+  }
+
+  if (cur.mode==='play' && w.timed) h+=timerHTML();
+  else h+=media+`<p class="intro">${esc(w.intro)}</p>`;
   if (cur.mode==='missed') h+='<div class="res">👀 Это окно уже закрыто. Можно посмотреть верные ответы, но снежинок за него не будет.</div>';
+  if (cur.mode==='done' && rec) h+=resHTML(rec);
   h+=w.q.map((q,i)=>qHTML(q,i)).join('');
   if (cur.mode==='play'){
     const ready=w.q.every((q,i)=>answered(q,cur.ans[i]));
     h+=`<div class="foot"><button class="btn" data-act="submit" ${ready?'':'disabled'}>Проверить ✨</button>${ready?'':'<div class="muted" style="margin-top:6px">Ответьте на все вопросы</div>'}</div>`;
   } else {
-    if (rec) h+=`<div class="res">Верно ${rec.correct} из ${rec.total} · вы получили ${'❄️'.repeat(rec.snow)}${PREVIEW?' · режим проверки, ответ не отправлен':''}</div>`;
+    if (rec) h+=resHTML(rec);
     h+=`<div class="fact">✨ <b>Фишка дня.</b> ${esc(w.fact)}</div><div class="foot"><button class="btn" data-act="close">Закрыть</button></div>`;
   }
   $('#card').innerHTML=h;
 }
+function resHTML(rec){
+  let t='';
+  if (rec.timeUp) t='<br>⏱ Время вышло — засчитаны ответы, которые вы успели дать.';
+  else if (rec.sec) t=`<br>⏱ Время прохождения: ${mmss(rec.sec)}`;
+  return `<div class="res">Верно ${rec.correct} из ${rec.total} · вы получили ${'❄️'.repeat(rec.snow)}${t}${PREVIEW?'<br>Режим проверки: ответ не отправлен':''}</div>`;
+}
 
+/* Подсчёт и сохранение результата */
+function finalize(w, ans, timeUp, quiet){
+  if (S.done[w.n]) return;
+  const total=w.q.length, correct=w.q.filter((q,i)=>isRight(q,ans[i])).length;
+  const snow = w.entry ? 2 : 1 + (correct>total/2?1:0) + (w.bonus?1:0);
+  const rec={ans,correct,total,snow,ts:Date.now()};
+  if (w.timed){ rec.v=TEST_VER; rec.timeUp=!!timeUp; if (S.timer[w.n]) rec.sec=Math.min(w.timed,Math.round((Date.now()-S.timer[w.n])/1000)); }
+  S.done[w.n]=rec; delete S.draft[w.n];
+  if (!PREVIEW) S.pending.push({uid:S.uid,name:S.name,dept:S.dept,win:w.n,correct,total,snow,ans,ts:new Date().toISOString()});
+  save(); renderAll(); if (!quiet) snowBurst(); flush();
+}
 function submit(){
   const w=cur.w;
   if (!w.q.every((q,i)=>answered(q,cur.ans[i]))) return;
-  if (!ALL_OPEN && isLate(w)){ toast('Это окно уже закрыто'); return; }
-  const total=w.q.length, correct=w.q.filter((q,i)=>isRight(q,cur.ans[i])).length;
-  const snow = w.entry ? 2 : 1 + (correct>total/2?1:0) + (w.bonus?1:0);
-  S.done[w.n]={ans:cur.ans,correct,total,snow,ts:Date.now()};
-  if (!PREVIEW) S.pending.push({uid:S.uid,name:S.name,dept:S.dept,win:w.n,correct,total,snow,ans:cur.ans,ts:new Date().toISOString()});
-  save(); cur.mode='done'; draw(); renderAll(); snowBurst(); flush();
+  if (!ALL_OPEN && isLate(w) && !w.timed){ toast('Это окно уже закрыто'); return; }
+  clearInterval(tickT);
+  finalize(w,cur.ans,false);
+  cur.mode='done'; draw(); $('#ov').scrollTop=0;
 }
 
 /* ===================== ОТПРАВКА В ТАБЛИЦУ ===================== */
@@ -599,31 +682,37 @@ document.addEventListener('click',e=>{
     ['cal','trees','rules'].forEach(k=>$('#tab-'+k).hidden=k!==t.dataset.tab);
     if (t.dataset.tab==='trees') renderTrees(); }
 });
+function keepDraft(){ if (cur && cur.w.timed){ S.draft[cur.w.n]=clone(cur.ans); save(); } }
 $('#card').addEventListener('click',e=>{
   if (e.target.closest('[data-act=close]')){ closeCard(); return; }
   if (e.target.closest('[data-act=submit]')){ submit(); return; }
+  if (e.target.closest('[data-act=start]') && cur && cur.mode==='intro'){
+    S.timer[cur.w.n]=Date.now(); save(); cur.mode='play'; draw(); $('#ov').scrollTop=0; startTick(); renderToday(); return;
+  }
   const b=e.target.closest('button.opt');
   if (b && cur && cur.mode==='play'){
     const i=+b.dataset.q, o=+b.dataset.o, q=cur.w.q[i];
     if (q.t==='one') cur.ans[i]=o;
     else if (q.t==='tf') cur.ans[i]=!!o;
     else { const s=cur.ans[i], k=s.indexOf(o); if(k>=0) s.splice(k,1); else s.push(o); }
-    draw();
+    keepDraft(); const y=$('#ov').scrollTop; draw(); $('#ov').scrollTop=y;
   }
 });
 $('#card').addEventListener('change',e=>{
   const s=e.target.closest('select[data-q]');
-  if (s && cur && cur.mode==='play'){ cur.ans[+s.dataset.q][+s.dataset.k]= s.value===''?null:+s.value; draw(); }
+  if (s && cur && cur.mode==='play'){ cur.ans[+s.dataset.q][+s.dataset.k]= s.value===''?null:+s.value; keepDraft(); const y=$('#ov').scrollTop; draw(); $('#ov').scrollTop=y; }
 });
-$('#ov').addEventListener('click',e=>{ if(e.target.id==='ov') closeCard(); });
+/* Во время теста с таймером случайный клик мимо карточки её не закрывает */
+$('#ov').addEventListener('click',e=>{ if(e.target.id==='ov' && !(cur && cur.mode==='play' && cur.w.timed)) closeCard(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && cur) closeCard(); });
 
 function renderAll(){ renderPreview(); renderScene(); renderMe(); renderToday(); renderGrid(); renderFinal(); }
+checkTimers();
 renderAll();
 if (!S.uid) showLogin(false);
 flush();
+setInterval(checkTimers,15000);
 setInterval(()=>{ renderToday(); renderGrid(); },60000);
 </script>
-</block>
 </body>
 </html>
