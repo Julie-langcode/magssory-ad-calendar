@@ -60,7 +60,9 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
 .panel h2{color:var(--r);margin:4px 0 10px;font-size:22px}
 .panel ul{padding-left:20px;margin:6px 0}.panel li{margin:5px 0;line-height:1.45}
 .tr{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:8px 12px;margin:8px 0;border:1.5px dashed var(--line)}
+.tr.lead{border:2px solid var(--gold);box-shadow:0 0 14px rgba(233,185,73,.45)}
 .tr .mini{width:52px;flex:none}.tinfo{flex:1;font-size:13px}.tinfo b{font-size:15px}
+.tsum{background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;border:1.5px solid var(--gold);display:inline-block;margin:2px 0 4px}
 .bar{height:9px;background:#EFE7D8;border-radius:5px;margin:5px 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--gold))}
 .ov{position:fixed;inset:0;background:rgba(20,25,40,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:26px 10px;z-index:50}
 .ov.on{display:flex}
@@ -160,8 +162,8 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
       <li><b>Пропустили окно?</b> Его можно догнать: окна 1-й недели — до 4.12, окна 2-й недели — до 11.12, окна 3-й недели и секретное окно — до 21.12. Потом окно можно только посмотреть с ответами 👀.</li>
       <li><b>Снежинки:</b> ❄️ за ответ и ещё ❄️, если верно больше половины. За входной тест всегда ❄️❄️. За секретное окно 🎁 18.12 — бонусная ❄️.</li>
       <li>По пятницам — <b>«Снежный квиз»</b>, повторение недели.</li>
-      <li>Каждое окно зажигает лампочку гирлянды, а снежинки украшают <b>ёлку вашего отдела</b>. Личных рейтингов нет, ёлки сравниваются по нарядности и доле участников.</li>
-      <li><b>Призы:</b> самой нарядной ёлке — подарки или командный завтрак. Всем, кто открыл 10 окон и больше, — розыгрыш по жребию.</li>
+      <li>Каждое окно зажигает лампочку гирлянды, а снежинки украшают <b>ёлку вашего отдела</b>. Чем больше снежинок собрал отдел, тем наряднее его ёлка. Личных рейтингов нет.</li>
+      <li><b>Призы:</b> отделу, который соберёт больше всего снежинок, — подарки или командный завтрак. Всем, кто открыл 10 окон и больше, — розыгрыш по жребию.</li>
       <li><b>Итоги</b> — 21.12 после 18:00 прямо здесь. Призы вручаем 22–25.12.</li>
       <li>Прогресс хранится в этом браузере на этом устройстве. Открывайте календарь всегда с одного телефона или компьютера, лучше в Safari или Chrome.</li>
     </ul>
@@ -190,6 +192,18 @@ const START = '2026-12-01', FINAL_DAY = '2026-12-21', RESULTS_HM = '18:00';
 const REGULAR = 15, SECRET = 16;
 const TEST_SECONDS = 600;   // ← лимит времени на входной и итоговый тест (10 минут)
 const TEST_VER = 2;         // версия вопросов теста
+
+/* ===================== ЁЛКИ ОТДЕЛОВ: НАСТРОЙКИ ===================== */
+/* Ссылка на опубликованный CSV листа «Ёлки» (Файл → Поделиться → Опубликовать в интернете → лист «Ёлки» → CSV).
+   Вставьте её между кавычками. Пока ссылки нет — показываются данные на 2 декабря, 14:00. */
+const TREES_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRHaMNJUvQghSPXQxpKy4aEl8fQtzlAmRi6za2PE-aA55C2STnABlrisg0YGDPe1Rj44HBG9_HoKSRo/pub?gid=1225999362&single=true&output=csv';
+/* Служебные ID: их снежинки не идут на ёлки */
+const EXCLUDE_IDS = ['umx3kzjrfy8t7re','umx4cibreosbc2b','umx49o28y0k4oqj'];
+/* Данные на 2.12, 14:00: отдел → [снежинки, участники] */
+const TREES_SNAPSHOT = {at:'2 декабря, 14:00', d:{
+  'Коммерция':[45,12],'Склад':[11,3],'Финслужба и бухгалтерия':[8,2],'HR':[6,2],'Маркетинг':[6,2],
+  'Клиентский сервис':[6,2],'Закупки':[4,1],'R&D':[4,1]
+}};
 
 /* ===================== КОНТЕНТ ===================== */
 /* Типы вопросов: one — один ответ (a: индекс), many — несколько (a: [индексы]),
@@ -346,6 +360,7 @@ function nowMsk(){
   const iso = new Date(Date.now() + 3*3600e3).toISOString();
   return {d:iso.slice(0,10), hm:iso.slice(11,16)};
 }
+function realNowMsk(){ const iso = new Date(Date.now() + 3*3600e3).toISOString(); return {d:iso.slice(0,10), hm:iso.slice(11,16)}; }
 const fmt = d => (+d.slice(8)) + ' ' + MONTHS[+d.slice(5,7)-1];
 const shortD = d => (+d.slice(8)) + ' дек';
 const label = w => w.n === SECRET ? '🎁' : '№' + w.n;
@@ -459,9 +474,17 @@ async function renderFinal(){
   let h='<div class="final"><h3>🏁 Итоги календаря</h3>';
   if (m1 && m15) h+=`<p>Ваш результат: вход ${Math.round(m1.correct/m1.total*100)}% → финал ${Math.round(m15.correct/m15.total*100)}%</p>`;
   else if (m15) h+=`<p>Ваш итоговый тест: ${Math.round(m15.correct/m15.total*100)}%</p>`;
-  const st = PREVIEW ? demoStats() : await loadStats();
+  const st = await loadStats();
   if (st && st.entryPct!=null && st.finalPct!=null) h+=`<p>Вся компания: вход ${st.entryPct}% → финал ${st.finalPct}%</p>`;
-  if (st && st.depts){ const top=[...st.depts].sort((a,b)=>b.fill-a.fill)[0]; if(top && top.fill>0) h+=`<p>Самая нарядная ёлка — <b>${esc(top.dept)}</b> 👑</p>`; }
+  /* Победитель — только по живым данным из таблицы (в режиме проверки — по любым) */
+  const t = await loadTrees();
+  if (t.live || PREVIEW){
+    const rows=treeRows(t.d), max=rows.length?rows[0].snow:0;
+    if (max>0){
+      const lead=rows.filter(r=>r.snow===max).map(r=>esc(r.dept));
+      h+=`<p>${lead.length>1?'Самые нарядные ёлки':'Самая нарядная ёлка'} — <b>${lead.join(', ')}</b> 👑 · ${max} ❄️</p>`;
+    }
+  }
   h+='<p>Призы вручаем 22–25 декабря. Спасибо, что зажигали гирлянду!</p></div>';
   box.innerHTML=h;
 }
@@ -471,24 +494,73 @@ async function loadStats(){
   if (!SCRIPT_URL) return null;
   try { const r=await fetch(SCRIPT_URL+'?action=stats',{cache:'no-store'}); const j=await r.json(); return j && j.ok ? j : null; } catch(e){ return null; }
 }
-function demoStats(){
-  return {ok:true,entryPct:61,finalPct:87,depts:DEPTS.map((d,i)=>({dept:d,fill:[.82,.64,.7,.95,.41,.55,.6,.77,.68,.5][i],share:[.9,.7,.75,1,.5,.6,.66,.8,.72,.6][i]}))};
+function parseCSV(t){
+  const rows=[]; let row=[], f='', q=false;
+  for (let i=0;i<t.length;i++){
+    const c=t[i];
+    if (q){ if (c==='"'){ if (t[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if (c==='"') q=true;
+    else if (c===','){ row.push(f); f=''; }
+    else if (c==='\n'){ row.push(f); rows.push(row); row=[]; f=''; }
+    else if (c!=='\r') f+=c;
+  }
+  if (f!=='' || row.length){ row.push(f); rows.push(row); }
+  return rows;
 }
-function treeSVG(fill){
+/* Живые данные из листа «Ёлки»; если ссылки нет или она не отвечает — данные на 2.12 */
+async function loadTrees(){
+  if (TREES_CSV){
+    try {
+      const r=await fetch(TREES_CSV+(TREES_CSV.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
+      if (r.ok){
+        const rows=parseCSV(await r.text());
+        const h=(rows[0]||[]).map(x=>x.trim().toLowerCase());
+        const iId=h.indexOf('id'), iD=h.indexOf('отдел'), iW=h.indexOf('окно'), iS=h.indexOf('снежинки');
+        if (iId>=0 && iD>=0 && iW>=0 && iS>=0){
+          const seen=new Set(), by={};
+          rows.slice(1).forEach(c=>{
+            const id=(c[iId]||'').trim(), dept=(c[iD]||'').trim(), win=(c[iW]||'').trim(), sn=parseInt(c[iS],10)||0;
+            if (!id || !dept || EXCLUDE_IDS.includes(id)) return;
+            const k=id+'|'+win; if (seen.has(k)) return; seen.add(k);
+            const o=by[dept]||(by[dept]={snow:0,ids:new Set()}); o.snow+=sn; o.ids.add(id);
+          });
+          const d={}; Object.keys(by).forEach(k=>d[k]=[by[k].snow,by[k].ids.size]);
+          const n=realNowMsk();
+          return {live:true, d, at:fmt(n.d)+', '+n.hm};
+        }
+      }
+    } catch(e){ /* нет связи — покажем данные на 2.12 */ }
+  }
+  return {live:false, d:TREES_SNAPSHOT.d, at:TREES_SNAPSHOT.at};
+}
+function treeRows(d){
+  const names=[...DEPTS, ...Object.keys(d).filter(k=>!DEPTS.includes(k))];
+  return names.map((dept,i)=>({dept, snow:(d[dept]||[0,0])[0], people:(d[dept]||[0,0])[1], i}))
+    .sort((a,b)=>b.snow-a.snow || a.i-b.i);
+}
+function treeSVG(fill, lead){
   const spots=[[30,22],[24,33],[36,34],[19,45],[30,44],[41,46],[14,57],[25,56],[36,58],[46,57],[20,66],[40,66]];
-  const n=Math.round(Math.min(1,fill)*spots.length), cols=['#A3262E','#E9B949','#A9C4DC'];
+  let n=Math.round(Math.min(1,fill)*spots.length); if (fill>0 && n<1) n=1;
+  const cols=['#A3262E','#E9B949','#A9C4DC'];
   return `<svg viewBox="0 0 60 80" width="52" height="69" xmlns="http://www.w3.org/2000/svg"><polygon points="30,6 56,70 4,70" fill="#56703F"/><rect x="26" y="70" width="8" height="8" fill="#6B4A2B"/>
-   ${spots.slice(0,n).map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${cols[i%3]}"/>`).join('')}${star(30,7,6,n===spots.length?'#E9B949':'#D9CFBD')}</svg>`;
+   ${spots.slice(0,n).map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${cols[i%3]}"/>`).join('')}${star(30,7,6,lead?'#E9B949':'#D9CFBD')}</svg>`;
 }
 async function renderTrees(){
   const box=$('#trees'); box.innerHTML='<p class="muted">Загружаем ёлки…</p>';
-  const st = PREVIEW ? demoStats() : await loadStats();
-  if (!st){ box.innerHTML='<p class="muted">Ёлки отделов появятся, когда календарь подключат к таблице результатов. Загляните позже.</p>'; return; }
-  const rows=[...st.depts].sort((a,b)=>b.fill-a.fill);
-  box.innerHTML=(PREVIEW?'<p class="muted">Режим проверки: это пример данных.</p>':'')+rows.map((d,i)=>`<div class="tr"><div class="mini">${treeSVG(d.fill)}</div>
-   <div class="tinfo"><b>${i===0&&d.fill>0?'👑 ':''}${esc(d.dept)}</b><div class="bar"><i style="width:${pct(Math.min(1,d.fill))}"></i></div>
-   нарядность ${pct(d.fill)} · участвуют ${pct(d.share)} отдела</div></div>`).join('')+
-   '<p class="muted">Нарядность — сколько снежинок собрал отдел от возможного на сегодня. Личных рейтингов нет.</p>';
+  const t=await loadTrees();
+  const rows=treeRows(t.d), max=rows.length?rows[0].snow:0;
+  const total=rows.reduce((s,r)=>s+r.snow,0), people=rows.reduce((s,r)=>s+r.people,0);
+  const note = t.live
+    ? `Обновлено: ${t.at}. Новые ответы появляются здесь в течение нескольких минут.`
+    : `Данные на ${t.at}. Скоро ёлки будут обновляться автоматически.`;
+  box.innerHTML=`<p class="muted">${note}</p><div class="tsum">Всего: <b>${total} ❄️</b> · участников: <b>${people}</b></div>`+
+   rows.map(d=>{
+     const lead = max>0 && d.snow===max, fill = max>0 ? d.snow/max : 0;
+     return `<div class="tr${lead?' lead':''}"><div class="mini">${treeSVG(fill,lead)}</div>
+      <div class="tinfo"><b>${lead?'👑 ':''}${esc(d.dept)}</b><div class="bar"><i style="width:${pct(fill)}"></i></div>
+      ${d.snow>0?`${d.snow} ❄️ · участников: ${d.people}`:'ждут первых снежинок'}</div></div>`;
+   }).join('')+
+   '<p class="muted">Чем больше снежинок собрал отдел, тем наряднее его ёлка. У лидера — 👑 и золотая звезда. Личных рейтингов нет.</p>';
 }
 
 /* ===================== ОКНО-КАРТОЧКА ===================== */
