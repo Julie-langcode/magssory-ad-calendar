@@ -76,6 +76,21 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
 .media img{display:block;width:100%;max-height:300px;object-fit:contain;background:#fff}
 .media .emo{display:none;font-size:80px;padding:18px 0}
 .media.noimg .emo{display:block}
+/* ---- галерея фото с номерами ---- */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px}
+.gal figure{margin:0;background:#E9E8E5;border-radius:10px;overflow:hidden;cursor:zoom-in;position:relative}
+.gal img{display:block;width:100%;height:180px;object-fit:contain;background:#E9E8E5}
+.gal .noph{display:none;height:180px;align-items:center;justify-content:center;font-size:40px}
+.gal figure.err{cursor:default}.gal figure.err img{display:none}.gal figure.err .noph{display:flex}
+.gal figcaption{background:#fff;font-size:12px;font-weight:700;text-align:center;padding:5px 2px}
+.pnum{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;font-size:15px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
+.zhint{font-size:12px;opacity:.65;padding:0 0 7px}
+.ml.ph{display:flex;align-items:center;gap:7px;min-width:150px}
+.ml.ph .pnum{position:static;width:26px;height:26px;font-size:13px;flex:none}
+.thumb{width:52px;height:52px;object-fit:contain;background:#E9E8E5;border-radius:8px;cursor:zoom-in;flex:none}
+.zoom{position:fixed;inset:0;background:rgba(20,25,40,.85);display:none;align-items:center;justify-content:center;z-index:120;cursor:zoom-out;padding:20px}
+.zoom.on{display:flex}
+.zoom img{max-width:92vw;max-height:88vh;border-radius:12px;background:#E9E8E5}
 .intro{font-size:15px;line-height:1.45}
 .qq{background:#fff;border-radius:12px;padding:12px;margin:12px 0;border:1.5px solid var(--line)}
 .qt{font-weight:700;line-height:1.4}
@@ -122,6 +137,7 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
  .grid{grid-auto-rows:74px;gap:9px}.tile .num{font-size:24px}.tile.big .num{font-size:40px}.tile .dt{font-size:10px}
  .tile .badge{font-size:8px;padding:1px 5px;top:6px;right:6px}
  .startbox b{font-size:20px}
+ .gal img,.gal .noph{height:130px}
 }
 </style>
 </head>
@@ -182,6 +198,7 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
   <div class="foot"><button class="btn" id="fGo">Начать ✨</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
+<div class="zoom" id="zoom"><img alt=""></div>
 
 <script>
 /* ===================== НАСТРОЙКИ ===================== */
@@ -208,7 +225,9 @@ const TREES_SNAPSHOT = {at:'2 декабря, 14:00', d:{
 /* ===================== КОНТЕНТ ===================== */
 /* Типы вопросов: one — один ответ (a: индекс), many — несколько (a: [индексы]),
    tf — правда/миф (a: true/false), match — соедини пары (p: [[слева, справа], ...]).
-   Поле thanks — блок благодарности вместо «Фишки дня» (для тестов). */
+   Поле thanks — блок благодарности вместо «Фишки дня» (для тестов).
+   Поле pics у дня — фото с номерами 1, 2, 3 вверху окна; поле ph у вопроса match — фото к каждой строке.
+   Фото ищутся рядом с index.html, а если их там нет — в папке img. */
 const ENTRY = [
  {t:'one',q:'С каким известным техноблогером Magssory выпустила лимитированную версию дорожного зарядного комплекта?',o:['Артемий Лебедев','Wylsacom','Дмитрий Масуренков','Евгений Понасенков'],a:1,e:'Wylsacom. Лимитированная серия Wylsacom Edition сделана вместе с ним.'},
  {t:'one',q:'Какие материалы Magssory использует для производства своих премиальных аксессуаров?',o:['Исключительно металл','Только силикон и пластик','Кевлар, сверхпрочная экокожа, аэрокосмический алюминий и магниты класса N52','Стекло и дерево'],a:2,e:'Кевлар, сверхпрочная экокожа, аэрокосмический алюминий и магниты класса N52.'},
@@ -251,11 +270,13 @@ const WIN = [
    {t:'one',q:'Повторим: какой стандарт основан на MagSafe?',o:['Qi2','Bluetooth','USB-C','NFC'],a:0,e:'Qi2 основан на MagSafe.'},
    {t:'one',q:'Повторим: в описании Magssory PBN007 встречается характеристика travel friendly. Что из перечисленного корректно описывает его аккумулятор?',o:['10000 мАч / 37 Втч','20000 мАч / 74 Втч','25000 мАч / 92 Втч','20000 мАч / 100 Втч'],a:1,e:'20 000 мАч / 74 Втч. Поэтому он travel friendly: аккумулятор до 100 Втч можно брать в ручную кладь самолёта.'}
   ],fact:'Локатор показывает последнее место, где метку «видел» любой iPhone рядом.'},
- {n:5,d:'2026-12-07',dl:'2026-12-11',title:'Кошельки',game:'Это или то',emoji:'👛',img:'w05.jpg',
+ {n:5,d:'2026-12-07',dl:'2026-12-11',title:'Кошельки',game:'Это или то',emoji:'👛',
+  pics:['ACL003 Geotag.png','ACL011 Duo.png','ACL012.png'],
   intro:'Три кошелька-кардхолдера из базы. Какой кому подойдёт?',
   q:[
    {t:'one',q:'Клиент боится потерять кошелёк. Что предложить?',o:['ACL003 Geotag','ACL011 Duo'],a:0,e:'Geotag можно найти через Локатор.'},
-   {t:'match',q:'Соедините артикул и кошелёк-кардхолдер',p:[['ACL003','Geotag'],['ACL011','Duo'],['ACL012','С функцией фото']],e:'ACL003 — Geotag, ACL011 — Duo, ACL012 — с функцией фото.'},
+   {t:'match',q:'Соедините артикул и кошелёк-кардхолдер',p:[['ACL003','Geotag'],['ACL011','Duo'],['ACL012','С функцией фото']],
+    ph:['ACL003 Geotag.png','ACL011 Duo.png','ACL012.png'],e:'ACL003 — Geotag, ACL011 — Duo, ACL012 — с функцией фото.'},
    {t:'one',q:'Покупатель ищет кардхолдер с кнопкой для создания снимков — что подойдёт?',o:['ACL012 Кардхолдер Ultima Geo','ACL003 Geotag','ACL011 Duo'],a:0,e:'ACL012 — кардхолдер с функцией фото.'}
   ],fact:'Duo — обновлённая серия кошельков: в базе так и написано, «Кошельки обновленные Magssory Duo».'},
  {n:6,d:'2026-12-08',dl:'2026-12-11',title:'Угадай по фото',game:'Угадай по фото',emoji:'🔎',img:'w06.jpg',
@@ -394,6 +415,20 @@ function snowBurst(){ for(let i=0;i<18;i++){ const f=document.createElement('div
 const pct = x => Math.round((x||0)*100) + '%';
 const totalSnow = () => Object.values(S.done).reduce((s,r)=>s+(r.snow||0),0);
 const doneCount = () => Object.keys(S.done).filter(k=>+k!==SECRET).length;
+
+/* ---- фото товаров: сначала рядом с index.html, потом в папке img ---- */
+function picSrc(name){ return [encodeURI(name), encodeURI('img/'+name)]; }
+function imgFail(el){
+  const alt=el.getAttribute('data-alt');
+  if (alt){ el.removeAttribute('data-alt'); el.src=alt; return; }
+  const f=el.closest('figure');
+  if (f) f.classList.add('err'); else el.style.display='none';
+}
+function galHTML(w){
+  return `<div class="media"><div class="gal">${w.pics.map((n,i)=>{ const s=picSrc(n);
+    return `<figure class="zimg"><span class="pnum">${i+1}</span><img src="${s[0]}" data-alt="${s[1]}" alt="Фото ${i+1}" onerror="imgFail(this)"><div class="noph">${w.emoji}</div><figcaption>Фото ${i+1}</figcaption></figure>`;
+  }).join('')}</div><div class="zhint">Нажмите на фото, чтобы увеличить</div></div>`;
+}
 
 /* ===================== СЦЕНА: ДОМИК, ЁЛКИ, ГИРЛЯНДА ===================== */
 function star(cx,cy,r,fill){ let p=''; for(let i=0;i<10;i++){ const a=Math.PI/5*i-Math.PI/2, rr=i%2?r*.45:r; p+=(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)+' '; } return `<polygon points="${p}" fill="${fill}"/>`; }
@@ -616,6 +651,7 @@ function qHTML(q,i){
   const a=cur.ans[i], review=cur.mode!=='play', key=(S.uid||'x')+'|'+cur.w.n+'|'+i;
   let h=`<div class="qq"><div class="qt">${i+1}. ${esc(q.q)}</div>`;
   if (q.t==='many') h+='<div class="hint">Отметьте все верные варианты</div>';
+  if (q.t==='match' && q.ph) h+='<div class="hint">Номер и фото помогут узнать кошелёк. Нажмите на фото, чтобы увеличить</div>';
   if (q.t==='one'||q.t==='many'){
     const arr=Array.isArray(a)?a:[];
     h+=`<div class="${q.t}">`+order(q.o.length,key).map(j=>{
@@ -633,7 +669,10 @@ function qHTML(q,i){
     h+=q.p.map((p,k)=>{
       const v=arr[k]; let c=''; if(review) c=v===k?'ok':'bad';
       const opts='<option value="">— выберите —</option>'+ord.map(j=>`<option value="${j}" ${v===j?'selected':''}>${esc(q.p[j][1])}</option>`).join('');
-      return `<div class="mrow"><span class="ml">${esc(p[0])}</span><select class="${c}" data-q="${i}" data-k="${k}" ${review?'disabled':''}>${opts}</select>${review&&v!==k?`<span class="mfix">✓ ${esc(p[1])}</span>`:''}</div>`;
+      let left=esc(p[0]);
+      if (q.ph && q.ph[k]){ const s=picSrc(q.ph[k]);
+        left=`<span class="pnum">${k+1}</span><img class="thumb zimg" src="${s[0]}" data-alt="${s[1]}" alt="Фото ${k+1}" onerror="imgFail(this)"><span>${esc(p[0])}</span>`; }
+      return `<div class="mrow"><span class="ml${q.ph?' ph':''}">${left}</span><select class="${c}" data-q="${i}" data-k="${k}" ${review?'disabled':''}>${opts}</select>${review&&v!==k?`<span class="mfix">✓ ${esc(p[1])}</span>`:''}</div>`;
     }).join('');
   }
   if (review){
@@ -646,7 +685,8 @@ function qHTML(q,i){
 
 function draw(){
   const w=cur.w, rec=S.done[w.n];
-  const media=`<div class="media${w.img?'':' noimg'}">${w.img?`<img src="img/${w.img}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()">`:''}<div class="emo">${w.emoji}</div></div>`;
+  const media = w.pics ? galHTML(w) :
+    `<div class="media${w.img?'':' noimg'}">${w.img?`<img src="img/${w.img}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()">`:''}<div class="emo">${w.emoji}</div></div>`;
   let h=`<button class="x" data-act="close" aria-label="Закрыть">✕</button>
    <div class="chip">${w.n===SECRET?'Секретное окно 🎁':'Окно №'+w.n} · ${fmt(w.d)}</div>
    <h2>${esc(w.title)}</h2><span class="tag">${esc(w.game)}</span>`;
@@ -757,6 +797,13 @@ document.addEventListener('click',e=>{
 });
 function keepDraft(){ if (cur && cur.w.timed){ S.draft[cur.w.n]=clone(cur.ans); save(); } }
 $('#card').addEventListener('click',e=>{
+  /* Увеличение фото */
+  const z=e.target.closest('.zimg');
+  if (z){
+    const im = z.tagName==='IMG' ? z : z.querySelector('img');
+    if (im && !z.classList.contains('err') && im.style.display!=='none'){ $('#zoom img').src=im.src; $('#zoom').classList.add('on'); }
+    return;
+  }
   if (e.target.closest('[data-act=close]')){ closeCard(); return; }
   if (e.target.closest('[data-act=submit]')){ submit(); return; }
   if (e.target.closest('[data-act=start]') && cur && cur.mode==='intro'){
@@ -775,9 +822,14 @@ $('#card').addEventListener('change',e=>{
   const s=e.target.closest('select[data-q]');
   if (s && cur && cur.mode==='play'){ cur.ans[+s.dataset.q][+s.dataset.k]= s.value===''?null:+s.value; keepDraft(); const y=$('#ov').scrollTop; draw(); $('#ov').scrollTop=y; }
 });
+$('#zoom').addEventListener('click',()=>$('#zoom').classList.remove('on'));
 /* Во время теста с таймером случайный клик мимо карточки её не закрывает */
 $('#ov').addEventListener('click',e=>{ if(e.target.id==='ov' && !(cur && cur.mode==='play' && cur.w.timed)) closeCard(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape' && cur) closeCard(); });
+document.addEventListener('keydown',e=>{
+  if (e.key!=='Escape') return;
+  if ($('#zoom').classList.contains('on')){ $('#zoom').classList.remove('on'); return; }
+  if (cur) closeCard();
+});
 
 function renderAll(){ renderPreview(); renderScene(); renderMe(); renderToday(); renderGrid(); renderFinal(); }
 checkTimers();
