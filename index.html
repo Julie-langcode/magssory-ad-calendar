@@ -76,13 +76,18 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
 .media img{display:block;width:100%;max-height:300px;object-fit:contain;background:#fff}
 .media .emo{display:none;font-size:80px;padding:18px 0}
 .media.noimg .emo{display:block}
-/* ---- галерея фото с номерами ---- */
+/* ---- галерея фото ---- */
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px}
 .gal figure{margin:0;background:#E9E8E5;border-radius:10px;overflow:hidden;cursor:zoom-in;position:relative}
 .gal img{display:block;width:100%;height:180px;object-fit:contain;background:#E9E8E5}
 .gal .noph{display:none;height:180px;align-items:center;justify-content:center;font-size:40px}
 .gal figure.err{cursor:default}.gal figure.err img{display:none}.gal figure.err .noph{display:flex}
 .gal figcaption{background:#fff;font-size:12px;font-weight:700;text-align:center;padding:5px 2px}
+.gal.one{grid-template-columns:1fr}
+.gal.one img,.gal.one .noph{height:290px}
+.gal.two{grid-template-columns:repeat(2,1fr);padding:10px 0 0}
+.gal.two img,.gal.two .noph{height:150px}
+.fact .gal figure{border:1.5px solid var(--line)}
 .pnum{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;font-size:15px;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
 .zhint{font-size:12px;opacity:.65;padding:0 0 7px}
 .ml.ph{display:flex;align-items:center;gap:7px;min-width:150px}
@@ -138,6 +143,8 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
  .tile .badge{font-size:8px;padding:1px 5px;top:6px;right:6px}
  .startbox b{font-size:20px}
  .gal img,.gal .noph{height:130px}
+ .gal.one img,.gal.one .noph{height:230px}
+ .gal.two img,.gal.two .noph{height:120px}
 }
 </style>
 </head>
@@ -226,8 +233,11 @@ const TREES_SNAPSHOT = {at:'2 декабря, 14:00', d:{
 /* Типы вопросов: one — один ответ (a: индекс), many — несколько (a: [индексы]),
    tf — правда/миф (a: true/false), match — соедини пары (p: [[слева, справа], ...]).
    Поле thanks — блок благодарности вместо «Фишки дня» (для тестов).
-   Поле pics у дня — фото с номерами 1, 2, 3 вверху окна; поле ph у вопроса match — фото к каждой строке.
-   Фото ищутся рядом с index.html, а если их там нет — в папке img. */
+   Фото (ищутся рядом с index.html, а если их там нет — в папке img):
+   pics — несколько фото с номерами 1, 2, 3 вверху окна;
+   pic — одно большое фото вверху окна (для «Угадай по фото»);
+   factPics — фото с подписями в «Фишке дня» (видны только после проверки);
+   ph у вопроса match — фото к каждой строке. */
 const ENTRY = [
  {t:'one',q:'С каким известным техноблогером Magssory выпустила лимитированную версию дорожного зарядного комплекта?',o:['Артемий Лебедев','Wylsacom','Дмитрий Масуренков','Евгений Понасенков'],a:1,e:'Wylsacom. Лимитированная серия Wylsacom Edition сделана вместе с ним.'},
  {t:'one',q:'Какие материалы Magssory использует для производства своих премиальных аксессуаров?',o:['Исключительно металл','Только силикон и пластик','Кевлар, сверхпрочная экокожа, аэрокосмический алюминий и магниты класса N52','Стекло и дерево'],a:2,e:'Кевлар, сверхпрочная экокожа, аэрокосмический алюминий и магниты класса N52.'},
@@ -278,9 +288,10 @@ const WIN = [
    {t:'match',q:'Соедините артикул и кошелёк-кардхолдер',p:[['ACL003','Geotag'],['ACL011','Duo'],['ACL012','С функцией фото']],
     ph:['ACL003 Geotag.png','ACL011 Duo.png','ACL012.png'],e:'ACL003 — Geotag, ACL011 — Duo, ACL012 — с функцией фото.'},
    {t:'one',q:'Покупатель ищет кардхолдер с кнопкой для создания снимков — что подойдёт?',o:['ACL012 Кардхолдер Ultima Geo','ACL003 Geotag','ACL011 Duo'],a:0,e:'ACL012 — кардхолдер с функцией фото.'}
-    ],fact:'У каждого кошелька своя суперсила. Geotag (ACL003) не потеряется: его видно в Локаторе на iPhone. В нём помещается до 6 карт, и он защищает их от считывания сканером. У ACL012 есть кнопка для снимков. А Duo (ACL011) — обновлённая серия, его можно найти в бордовой коллекции Бургунди.'},
-
- {n:6,d:'2026-12-08',dl:'2026-12-11',title:'Угадай по фото',game:'Угадай по фото',emoji:'🔎',img:'w06.jpg',
+  ],fact:'У каждого кошелька своя суперсила. Geotag (ACL003) не потеряется: его видно в Локаторе на iPhone. В нём помещается до 6 карт, и он защищает их от считывания сканером. У ACL012 есть кнопка для снимков. А Duo (ACL011) — обновлённая серия, его можно найти в бордовой коллекции Бургунди.'},
+ {n:6,d:'2026-12-08',dl:'2026-12-11',title:'Угадай по фото',game:'Угадай по фото',emoji:'🔎',
+  pic:'ACL005.png',
+  factPics:[['ACL004.png','ACL004 Багажная бирка'],['ACL009.png','ACL009 Футляр для очков']],
   intro:'Крупный план. Что это за товар?',
   q:[
    {t:'one',q:'Что на фото?',o:['Bluetooth-метка Ultima Geo Mini Tag','Беспроводная зарядка Coin','Магнитное кольцо-держатель','Кубик для магнитного кабеля'],a:0,e:'Это ACL005 Ultima Geo Mini Tag.'},
@@ -425,10 +436,16 @@ function imgFail(el){
   const f=el.closest('figure');
   if (f) f.classList.add('err'); else el.style.display='none';
 }
-function galHTML(w){
-  return `<div class="media"><div class="gal">${w.pics.map((n,i)=>{ const s=picSrc(n);
-    return `<figure class="zimg"><span class="pnum">${i+1}</span><img src="${s[0]}" data-alt="${s[1]}" alt="Фото ${i+1}" onerror="imgFail(this)"><div class="noph">${w.emoji}</div><figcaption>Фото ${i+1}</figcaption></figure>`;
-  }).join('')}</div><div class="zhint">Нажмите на фото, чтобы увеличить</div></div>`;
+/* items: [{f:'файл', num:1, cap:'подпись'}]; cls: '' (3 в ряд), 'one' (одно большое), 'two' (2 в ряд) */
+function galHTML(items, cls, emoji, hint){
+  return `<div class="gal ${cls||''}">${items.map(it=>{ const s=picSrc(it.f);
+    return `<figure class="zimg">${it.num?`<span class="pnum">${it.num}</span>`:''}<img src="${s[0]}" data-alt="${s[1]}" alt="${esc(it.cap||'Фото товара')}" onerror="imgFail(this)"><div class="noph">${emoji}</div>${it.cap?`<figcaption>${esc(it.cap)}</figcaption>`:''}</figure>`;
+  }).join('')}</div>${hint?'<div class="zhint">Нажмите на фото, чтобы увеличить</div>':''}`;
+}
+function mediaHTML(w){
+  if (w.pics) return `<div class="media">${galHTML(w.pics.map((f,i)=>({f,num:i+1,cap:'Фото '+(i+1)})),'',w.emoji,true)}</div>`;
+  if (w.pic) return `<div class="media">${galHTML([{f:w.pic}],'one',w.emoji,true)}</div>`;
+  return `<div class="media${w.img?'':' noimg'}">${w.img?`<img src="img/${w.img}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()">`:''}<div class="emo">${w.emoji}</div></div>`;
 }
 
 /* ===================== СЦЕНА: ДОМИК, ЁЛКИ, ГИРЛЯНДА ===================== */
@@ -652,7 +669,7 @@ function qHTML(q,i){
   const a=cur.ans[i], review=cur.mode!=='play', key=(S.uid||'x')+'|'+cur.w.n+'|'+i;
   let h=`<div class="qq"><div class="qt">${i+1}. ${esc(q.q)}</div>`;
   if (q.t==='many') h+='<div class="hint">Отметьте все верные варианты</div>';
-  if (q.t==='match' && q.ph) h+='<div class="hint">Номер и фото помогут узнать кошелёк. Нажмите на фото, чтобы увеличить</div>';
+  if (q.t==='match' && q.ph) h+='<div class="hint">Номер и фото помогут узнать товар. Нажмите на фото, чтобы увеличить</div>';
   if (q.t==='one'||q.t==='many'){
     const arr=Array.isArray(a)?a:[];
     h+=`<div class="${q.t}">`+order(q.o.length,key).map(j=>{
@@ -686,8 +703,7 @@ function qHTML(q,i){
 
 function draw(){
   const w=cur.w, rec=S.done[w.n];
-  const media = w.pics ? galHTML(w) :
-    `<div class="media${w.img?'':' noimg'}">${w.img?`<img src="img/${w.img}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()">`:''}<div class="emo">${w.emoji}</div></div>`;
+  const media = mediaHTML(w);
   let h=`<button class="x" data-act="close" aria-label="Закрыть">✕</button>
    <div class="chip">${w.n===SECRET?'Секретное окно 🎁':'Окно №'+w.n} · ${fmt(w.d)}</div>
    <h2>${esc(w.title)}</h2><span class="tag">${esc(w.game)}</span>`;
@@ -717,7 +733,10 @@ function draw(){
   } else {
     if (rec) h+=resHTML(rec);
     if (w.thanks){ if (rec) h+=`<div class="fact">🎄 <b>Спасибо!</b> ${esc(w.thanks)}</div>`; }
-    else if (w.fact) h+=`<div class="fact">✨ <b>Фишка дня.</b> ${esc(w.fact)}</div>`;
+    else if (w.fact){
+      const fp = w.factPics ? galHTML(w.factPics.map(([f,cap])=>({f,cap})),'two',w.emoji,false) : '';
+      h+=`<div class="fact">✨ <b>Фишка дня.</b> ${esc(w.fact)}${fp}</div>`;
+    }
     h+='<div class="foot"><button class="btn" data-act="close">Закрыть</button></div>';
   }
   $('#card').innerHTML=h;
