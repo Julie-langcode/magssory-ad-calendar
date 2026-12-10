@@ -84,6 +84,8 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
 .gal figure.err{cursor:default}.gal figure.err img{display:none}.gal figure.err .noph{display:flex}
 .gal figcaption{background:#fff;font-size:12px;font-weight:700;text-align:center;padding:5px 2px}
 .gal.one{grid-template-columns:1fr}
+.gal:has(> figure:nth-child(4)){grid-template-columns:repeat(4,1fr)}.gal:has(> figure:nth-child(4)) img,.gal:has(> figure:nth-child(4)) .noph{height:140px}
+@media(max-width:560px){.gal:has(> figure:nth-child(4)){grid-template-columns:repeat(2,1fr)}}
 .gal.one img,.gal.one .noph{height:290px}
 .gal.two{grid-template-columns:repeat(2,1fr);padding:10px 0 0}
 .gal.two img,.gal.two .noph{height:150px}
@@ -235,7 +237,7 @@ const TREES_SNAPSHOT = {at:'2 декабря, 14:00', d:{
    tf — правда/миф (a: true/false), match — соедини пары (p: [[слева, справа], ...]).
    Поле thanks — блок благодарности вместо «Фишки дня» (для тестов).
    Фото (ищутся рядом с index.html, а если их там нет — в папке img):
-   pics — несколько фото с номерами 1, 2, 3 вверху окна;
+   pics — несколько фото с номерами 1, 2, 3, 4 вверху окна;
    pic — одно большое фото вверху окна;
    factPics — фото с подписями в «Фишке дня» (видны только после проверки);
    ph у вопроса match — фото к каждой строке. */
@@ -307,12 +309,11 @@ const WIN = [
    {t:'one',q:'Из какого уникального материала Magssory делает сверхпрочные чехлы для защиты телефона?',o:['Силикон','Поликарбонат','Арамид (кевлар)','Натуральная кожа'],a:2,e:'Арамид, он же кевлар. В материалах бренда говорится, что кевларовые чехлы выдерживают падение с высоты 25 метров.'},
    {t:'tf',q:'Кевларовые чехлы Magssory есть только для iPhone.',a:false,e:'Миф. Есть и для Samsung.'}
   ],fact:'При той же массе кевлар примерно в 5 раз прочнее стали на разрыв.'},
- {n:8,d:'2026-12-10',dl:'2026-12-11',title:'Кабели Edge C',game:'Соедини пары',emoji:'🔗',img:'w08.jpg',
+ {n:8,d:'2026-12-10',dl:'2026-12-11',title:'Кабели Edge C',game:'Соедини пары',emoji:'🔗',pics:['CBL011.png','CBL022.png','CBL003.png','CBL021.png'],
   intro:'Кабели — это не просто провод. Соедините пары.',
   q:[
-   {t:'match',q:'Соедините артикул и кабель',p:[['CBL011','Edge C 60W'],['CBL022','Edge C 240W'],['CBL003','Магнитный Lightning'],['CBL021','Магнитный 2,4 м']],e:'CBL011 — Edge C 60W, CBL022 — Edge C 240W, CBL003 — Lightning, CBL021 — 2,4 м.'},
-     {t:'one',q:'Какая максимальная мощность у кабеля Magssory Link C Magnetic (CBL021)?',o:['60 Вт','240 Вт','120 Вт','30 Вт'],a:1,e:'240 Вт. CBL021 Link C Magnetic — магнитный кабель длиной 2,4 м с мощностью до 240 Вт.'},
-
+   {t:'match',q:'Соедините артикул и кабель',p:[['CBL011','Edge C 60W'],['CBL022','Edge C 240W'],['CBL003','Магнитный Lightning'],['CBL021','Магнитный 2,4 м']],ph:['CBL011.png','CBL022.png','CBL003.png','CBL021.png'],e:'CBL011 — Edge C 60W, CBL022 — Edge C 240W, CBL003 — Lightning, CBL021 — 2,4 м.'},
+   {t:'one',q:'Какая максимальная мощность у кабеля Magssory Link C Magnetic (CBL021)?',o:['60 Вт','240 Вт','120 Вт','30 Вт'],a:1,e:'240 Вт. CBL021 Link C Magnetic — магнитный кабель длиной 2,4 м с мощностью до 240 Вт.'},
    {t:'tf',q:'Edge C 60W есть в коллекции Бургунди.',a:true,e:'Правда. CBL011 есть в разделе «Бургунди».'}
   ],fact:'В базе есть кабели длиной 1,2 м, 1,5 м и 2,4 м, а также магнитные кабели с кубиками (CBL031).'},
  {n:9,d:'2026-12-11',dl:'2026-12-11',title:'Комплект путешественника',game:'Собери комплект + ❄️ квиз',emoji:'🧳',img:'w09.jpg',quiz:true,
@@ -439,7 +440,7 @@ function imgFail(el){
   const f=el.closest('figure');
   if (f) f.classList.add('err'); else el.style.display='none';
 }
-/* items: [{f:'файл', num:1, cap:'подпись'}]; cls: '' (3 в ряд), 'one' (одно большое), 'two' (2 в ряд) */
+/* items: [{f:'файл', num:1, cap:'подпись'}]; cls: '' (3–4 в ряд), 'one' (одно большое), 'two' (2 в ряд) */
 function galHTML(items, cls, emoji, hint){
   return `<div class="gal ${cls||''}">${items.map(it=>{ const s=picSrc(it.f);
     return `<figure class="zimg">${it.num?`<span class="pnum">${it.num}</span>`:''}<img src="${s[0]}" data-alt="${s[1]}" alt="${esc(it.cap||'Фото товара')}" onerror="imgFail(this)"><div class="noph">${emoji}</div>${it.cap?`<figcaption>${esc(it.cap)}</figcaption>`:''}</figure>`;
