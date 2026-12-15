@@ -51,7 +51,24 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
 .tile.missed{opacity:.45;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px)}
 .tile .eye{position:absolute;bottom:8px;right:10px;font-size:15px}
 .tile .sn{position:absolute;bottom:8px;right:10px;font-size:12px;font-weight:700}
+/* ---- финальная плитка 21.12 ---- */
+.tile.fin{flex-direction:row;gap:16px;box-shadow:inset 0 0 0 3px var(--gold)}
+.tile.fin::before{border-color:rgba(233,185,73,.8)}
+.tile.fin .num{font-size:40px}
+.fint{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.2}
+.fint b{font-size:22px}
+.fint span{font-size:13px;opacity:.9;margin-top:3px}
 .legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:12px;margin-top:14px;opacity:.85}
+/* ---- маршрут календаря ---- */
+.roadh{text-align:center;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin:2px 0 7px;opacity:.8}
+.road{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px}
+.road .st{background:#fff;border:1.5px dashed var(--s);border-radius:12px;padding:7px 4px;text-align:center;font-size:11px;line-height:1.25}
+.road .st i{font-style:normal;display:block;font-size:18px;margin-bottom:2px}
+.road .st b{display:block;font-size:13px}
+.road .st small{display:block;margin-top:3px;font-size:11px;font-weight:800;color:var(--gold)}
+.road .st.past{opacity:.5}
+.road .st.now{border:2px solid var(--gold);box-shadow:0 0 10px rgba(233,185,73,.6)}
+.road .st.key{background:var(--n);color:#fff;border:2px solid var(--gold)}
 .final{background:var(--n);color:#fff;border-radius:16px;padding:14px 18px;margin-top:14px;border-bottom:5px solid var(--gold)}
 .final h3{margin:0 0 6px}.final p{margin:4px 0}
 .preview{background:var(--gold);color:var(--n);border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
@@ -144,6 +161,8 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
  .sheet{padding:30px 14px 20px}h1{font-size:50px}
  .grid{grid-auto-rows:74px;gap:9px}.tile .num{font-size:24px}.tile.big .num{font-size:40px}.tile .dt{font-size:10px}
  .tile .badge{font-size:8px;padding:1px 5px;top:6px;right:6px}
+ .tile.fin{gap:10px}.tile.fin .num{font-size:28px}.fint b{font-size:16px}.fint span{font-size:11px}
+ .road{grid-template-columns:repeat(3,1fr)}.road .st.key{grid-column:span 2}
  .startbox b{font-size:20px}
  .gal img,.gal .noph{height:130px}
  .gal.one img,.gal.one .noph{height:230px}
@@ -168,10 +187,12 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
   </div>
 
   <section id="tab-cal">
+    <div class="roadh">Маршрут календаря · финиш — 21 декабря</div>
+    <div class="road" id="road"></div>
     <div class="today" id="today"></div>
     <div id="final"></div>
     <div class="grid" id="grid"></div>
-    <div class="legend"><span>✨ сегодня</span><span>⏳ можно догнать</span><span>❄️ пройдено</span><span>👀 пропущено, можно посмотреть ответы</span></div>
+    <div class="legend"><span>✨ сегодня</span><span>⏳ можно догнать</span><span>❄️ пройдено</span><span>👀 пропущено, можно посмотреть ответы</span><span>🏁 финал — 21 дек</span></div>
   </section>
 
   <section id="tab-trees" class="panel" hidden>
@@ -380,14 +401,25 @@ const WIN = [
   q:ENTRY,thanks:'Вы прошли итоговый тест и весь календарь вместе с нами. Итоги и самая нарядная ёлка — сегодня после 18:00 здесь же 🎄'}
 ];
 
-/* Раскладка мозаики: строка-начало / колонка-начало / строка-конец / колонка-конец */
+/* Раскладка мозаики: строка-начало / колонка-начало / строка-конец / колонка-конец.
+   Итоговый тест (15) — широкая плитка на всю ширину в самом низу: это финиш календаря. */
 const TILE = {
  1:['1/1/3/3','r',1],7:['1/3/3/4','n'],3:['1/4/2/5','g'],10:['2/4/3/5','s'],
  9:['3/1/4/3','g'],5:['3/3/4/4','r'],12:['3/4/5/5','n'],
  2:['4/1/5/2','s'],13:['4/2/5/3','r'],6:['4/3/5/4','g'],
- 14:['5/1/6/3','n'],15:['5/3/7/5','r',1],8:['6/1/7/2','g'],11:['6/2/7/3','s'],
- 16:['7/1/8/3','n'],4:['7/3/8/5','g']
+ 14:['5/1/6/3','n'],8:['5/3/6/4','g'],11:['5/4/6/5','s'],
+ 16:['6/1/7/3','n'],4:['6/3/7/5','g'],
+ 15:['7/1/8/5','r']
 };
+
+/* Маршрут календаря над мозаикой */
+const ROAD = [
+ {d:'2026-12-01',e:'2026-12-01',ic:'🎯',t:'1 дек',s:'Входной тест'},
+ {d:'2026-12-02',e:'2026-12-18',ic:'✨',t:'2–18 дек',s:'Окна 2–14'},
+ {d:'2026-12-18',e:'2026-12-18',ic:'🎁',t:'18 дек',s:'Секретное окно'},
+ {d:FINAL_DAY,e:FINAL_DAY,ic:'🏁',t:'21 дек',s:'Итоговый тест',key:true},
+ {d:FINAL_DAY,e:FINAL_DAY,ic:'🏆',t:'21 дек, 18:00',s:'Итоги и призы',res:true}
+];
 
 /* ===================== ВРЕМЯ И РЕЖИМЫ ===================== */
 const qs = new URLSearchParams(location.search);
@@ -436,6 +468,7 @@ function snowBurst(){ for(let i=0;i<18;i++){ const f=document.createElement('div
 const pct = x => Math.round((x||0)*100) + '%';
 const totalSnow = () => Object.values(S.done).reduce((s,r)=>s+(r.snow||0),0);
 const doneCount = () => Object.keys(S.done).filter(k=>+k!==SECRET).length;
+function plural(n,a,b,c){ const m=n%10, h=n%100; return (m===1&&h!==11)?a:(m>=2&&m<=4&&(h<12||h>14))?b:c; }
 
 /* ---- фото товаров: сначала рядом с index.html, потом в папке img ---- */
 function picSrc(name){ return [encodeURI(name), encodeURI('img/'+name)]; }
@@ -486,6 +519,22 @@ function renderScene(){
   </svg>`;
 }
 
+/* ===================== МАРШРУТ КАЛЕНДАРЯ ===================== */
+function renderRoad(){
+  const t=nowMsk().d;
+  const left=Math.round((Date.parse(FINAL_DAY)-Date.parse(t))/864e5);
+  $('#road').innerHTML=ROAD.map(r=>{
+    let c='st'; if (r.key) c+=' key';
+    if (!ALL_OPEN){
+      const past = r.res ? resultsVisible() : t>r.e;
+      if (past) c+=' past'; else if (t>=r.d && t<=r.e) c+=' now';
+    }
+    let sm='';
+    if (r.key && !ALL_OPEN) sm = left>0 ? `через ${left} ${plural(left,'день','дня','дней')}` : (left===0 ? 'сегодня!' : 'пройден');
+    return `<div class="${c}"><i>${r.ic}</i><b>${r.t}</b>${r.s}${sm?`<small>${sm}</small>`:''}</div>`;
+  }).join('');
+}
+
 /* ===================== ШАПКА И «СЕГОДНЯ» ===================== */
 function renderMe(){
   const pend = S.pending.length && !PREVIEW ? `<span class="sync">⏳ ответов ждут отправки: ${S.pending.length}</span>` : '';
@@ -519,12 +568,16 @@ function renderGrid(){
     const [area,col,big]=TILE[w.n]; const st=status(w);
     let extra='';
     if (st==='today' && !ALL_OPEN) extra='<span class="badge">сегодня</span>';
+    else if (w.final && st==='locked') extra='<span class="badge">финал</span>';
     if (st==='catch') extra='<span class="badge c">догнать</span>';
     if (st==='done') extra=`<span class="sn">❄️${S.done[w.n].snow}</span>`;
     if (st==='missed') extra='<span class="eye">👀</span>';
     const glow = st==='today' && (w.d===today) ? ' today' : '';
-    return `<button class="tile c-${col}${big?' big':''} ${st}${glow}" style="grid-area:${area}" data-open="${w.n}" aria-label="Окно ${w.n===SECRET?'секретное':w.n}, ${fmt(w.d)}">
-      <span class="num">${w.n===SECRET?'🎁':w.n}</span><span class="dt">${shortD(w.d)}</span>${extra}</button>`;
+    const inner = w.final
+      ? `<span class="num">🏁</span><span class="fint"><b>Итоговый тест</b><span>${fmt(w.d)} · финиш календаря</span></span>`
+      : `<span class="num">${w.n===SECRET?'🎁':w.n}</span><span class="dt">${shortD(w.d)}</span>`;
+    return `<button class="tile c-${col}${big?' big':''}${w.final?' fin':''} ${st}${glow}" style="grid-area:${area}" data-open="${w.n}" aria-label="Окно ${w.n===SECRET?'секретное':w.n}, ${fmt(w.d)}${w.final?', итоговый тест':''}">
+      ${inner}${extra}</button>`;
   }).join('');
 }
 
@@ -861,13 +914,13 @@ document.addEventListener('keydown',e=>{
   if (cur) closeCard();
 });
 
-function renderAll(){ renderPreview(); renderScene(); renderMe(); renderToday(); renderGrid(); renderFinal(); }
+function renderAll(){ renderPreview(); renderScene(); renderRoad(); renderMe(); renderToday(); renderGrid(); renderFinal(); }
 checkTimers();
 renderAll();
 if (!S.uid) showLogin(false);
 flush();
 setInterval(checkTimers,15000);
-setInterval(()=>{ renderToday(); renderGrid(); },60000);
+setInterval(()=>{ renderRoad(); renderToday(); renderGrid(); },60000);
 </script>
 </body>
 </html>
