@@ -192,7 +192,7 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
     <div class="today" id="today"></div>
     <div id="final"></div>
     <div class="grid" id="grid"></div>
-    <div class="legend"><span>✨ сегодня</span><span>⏳ можно догнать</span><span>❄️ пройдено</span><span>👀 пропущено, можно посмотреть ответы</span><span>🏁 финал — 21 дек</span></div>
+    <div class="legend"><span>✨ сегодня</span><span>⏳ можно догнать</span><span>❄️ пройдено</span><span>👀 пропущено, можно посмотреть ответы</span><span><span class="fi"></span> финал — 21 дек</span></div>
   </section>
 
   <section id="tab-trees" class="panel" hidden>
@@ -204,8 +204,8 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
     <h2>Правила</h2>
     <ul>
       <li><b>Каждый рабочий день в 10:00</b> открывается новое окно. На него нужно около 3 минут.</li>
-      <li><b>1 декабря</b> — входной тест, <b>21 декабря</b> — итоговый тест.</li>
-      <li><b>На каждый тест — не больше 10 минут.</b> Таймер запускается кнопкой «Начать тест» и не останавливается, даже если закрыть окно. Когда время выйдет, засчитаются ответы, которые вы успели дать.</li>
+      <li><b>1 декабря</b> — входной тест. <b>21 декабря</b> — финал «<span class="fn"></span>» <span class="fi"></span>: последний квиз календаря, а вечером итоги.</li>
+      <li><b>На входной тест и финальный квиз — не больше 10 минут.</b> Таймер запускается кнопкой старта и не останавливается, даже если закрыть окно. Когда время выйдет, засчитаются ответы, которые вы успели дать.</li>
       <li><b>Пропустили окно?</b> Его можно догнать: окна 1-й недели — до 4.12, окна 2-й недели — до 11.12, окна 3-й недели и секретное окно — до 21.12. Потом окно можно только посмотреть с ответами 👀.</li>
       <li><b>Снежинки:</b> ❄️ за ответ и ещё ❄️, если верно больше половины. За входной тест всегда ❄️❄️. За секретное окно 🎁 18.12 — бонусная ❄️.</li>
       <li>По пятницам — <b>«Снежный квиз»</b>, повторение недели.</li>
@@ -238,8 +238,9 @@ const PREVIEW_KEY = 'magia';
 const DEPTS = ['Коммерция','Маркетинг','Закупки','HR','Склад','Логистика','Финслужба и бухгалтерия','R&D','Клиентский сервис','Руководство и другие'];
 const START = '2026-12-01', FINAL_DAY = '2026-12-21', RESULTS_HM = '18:00';
 const REGULAR = 15, SECRET = 16;
-const TEST_SECONDS = 600;   // ← лимит времени на входной и итоговый тест (10 минут)
+const TEST_SECONDS = 600;   // ← лимит времени на входной тест и финальный квиз (10 минут)
 const TEST_VER = 2;         // версия вопросов теста
+const FINAL_NAME = 'Зажги звезду', FINAL_ICON = '⭐';   // ← название и значок финала 21.12 (меняется везде на сайте)
 
 /* ===================== ЁЛКИ ОТДЕЛОВ: НАСТРОЙКИ ===================== */
 /* Ссылка на опубликованный CSV листа «Ёлки» (Файл → Поделиться → Опубликовать в интернете → лист «Ёлки» → CSV).
@@ -396,13 +397,13 @@ const WIN = [
    {t:'one',q:'«У меня Samsung и Galaxy Watch, нужна станция на стол».',o:['WCH017 Yoga 3 в 1 для Samsung','WCH016 Yoga 3 в 1 для Apple','WCH033 Signature Edition для Apple','ACH005 Сетевое устройство мини'],a:0,e:'Для Samsung — WCH017.'},
    {t:'one',q:'«Нужно зарядить ноутбук в дороге, розетки рядом нет».',o:['PBN007 Внешний аккумулятор для ноутбуков','ACH012 Сетевое 100 Вт','PBN012 Pride 5K','WCH015 Coin'],a:0,e:'Сетевому адаптеру нужна розетка, а аккумулятор для ноутбуков работает без неё.'}
   ],fact:'Хороший совет начинается с вопроса: какой у вас телефон и где будете заряжать?'},
- {n:15,d:'2026-12-21',dl:'2026-12-21',title:'Итоговый тест',game:'Тест · 10 минут',emoji:'🏁',final:true,timed:TEST_SECONDS,
-  intro:'10 вопросов и 10 минут. Покажите, сколько вы узнали за декабрь!',
-  q:ENTRY,thanks:'Вы прошли итоговый тест и весь календарь вместе с нами. Итоги и самая нарядная ёлка — сегодня после 18:00 здесь же 🎄'}
+ {n:15,d:'2026-12-21',dl:'2026-12-21',title:FINAL_NAME,game:'Финальный квиз · 10 минут',emoji:FINAL_ICON,final:true,timed:TEST_SECONDS,
+  intro:'Последний день календаря и финальный квиз! 10 вопросов и 10 минут — вспомните всё, что узнали за декабрь. Каждый ответ добавит снежинок ёлке вашего отдела, а вечером в 18:00 — итоги и самая нарядная ёлка 🎄',
+  q:ENTRY,thanks:'Финал пройден, гирлянда горит! Спасибо, что прошли календарь вместе с нами. Итоги и самая нарядная ёлка — сегодня после 18:00 здесь же 🎄'}
 ];
 
 /* Раскладка мозаики: строка-начало / колонка-начало / строка-конец / колонка-конец.
-   Итоговый тест (15) — широкая плитка на всю ширину в самом низу: это финиш календаря. */
+   Финал 21.12 (15) — широкая плитка на всю ширину в самом низу. */
 const TILE = {
  1:['1/1/3/3','r',1],7:['1/3/3/4','n'],3:['1/4/2/5','g'],10:['2/4/3/5','s'],
  9:['3/1/4/3','g'],5:['3/3/4/4','r'],12:['3/4/5/5','n'],
@@ -417,7 +418,7 @@ const ROAD = [
  {d:'2026-12-01',e:'2026-12-01',ic:'🎯',t:'1 дек',s:'Входной тест'},
  {d:'2026-12-02',e:'2026-12-18',ic:'✨',t:'2–18 дек',s:'Окна 2–14'},
  {d:'2026-12-18',e:'2026-12-18',ic:'🎁',t:'18 дек',s:'Секретное окно'},
- {d:FINAL_DAY,e:FINAL_DAY,ic:'🏁',t:'21 дек',s:'Итоговый тест',key:true},
+ {d:FINAL_DAY,e:FINAL_DAY,ic:FINAL_ICON,t:'21 дек',s:FINAL_NAME,key:true},
  {d:FINAL_DAY,e:FINAL_DAY,ic:'🏆',t:'21 дек, 18:00',s:'Итоги и призы',res:true}
 ];
 
@@ -502,10 +503,11 @@ function renderScene(){
   const wire='M10 22 '+pts.map(p=>'L'+p[0]+' '+(p[1]-8)).join(' ')+' L630 22';
   const bulbs=pts.map((p,i)=>{ const on=!!S.done[i+1]; return `<g transform="translate(${p[0]} ${p[1]})"><rect x="-3" y="-10" width="6" height="5" fill="#5B6472"/>
     <ellipse cx="0" cy="2" rx="6" ry="9" fill="${on?cols[i%5]:'#D9CFBD'}" ${on?'filter="url(#gl)"':''}/></g>`; }).join('');
-  const secret=!!S.done[SECRET];
+  const secret=!!S.done[SECRET], fin=!!S.done[15];
   $('#scene').innerHTML=`<svg class="scene" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Домик с ёлками и гирляндой: ${doneCount()} из ${REGULAR} лампочек горят">
   <defs><filter id="gl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   ${tree(110,78,1)}${tree(530,78,1)}
+  <g ${fin?'filter="url(#gl)"':''}>${star(110,74,fin?17:14,fin?'#E9B949':'#D9CFBD')}</g>
   ${star(530,74,14,secret?'#E9B949':'#D9CFBD')}
   <rect x="356" y="86" width="18" height="34" fill="#7D1A21"/>
   <rect x="250" y="130" width="140" height="86" fill="#A3262E"/>
@@ -531,7 +533,7 @@ function renderRoad(){
     }
     let sm='';
     if (r.key && !ALL_OPEN) sm = left>0 ? `через ${left} ${plural(left,'день','дня','дней')}` : (left===0 ? 'сегодня!' : 'пройден');
-    return `<div class="${c}"><i>${r.ic}</i><b>${r.t}</b>${r.s}${sm?`<small>${sm}</small>`:''}</div>`;
+    return `<div class="${c}"><i>${r.ic}</i><b>${r.t}</b>${esc(r.s)}${sm?`<small>${sm}</small>`:''}</div>`;
   }).join('');
 }
 
@@ -574,9 +576,9 @@ function renderGrid(){
     if (st==='missed') extra='<span class="eye">👀</span>';
     const glow = st==='today' && (w.d===today) ? ' today' : '';
     const inner = w.final
-      ? `<span class="num">🏁</span><span class="fint"><b>Итоговый тест</b><span>${fmt(w.d)} · финиш календаря</span></span>`
+      ? `<span class="num">${FINAL_ICON}</span><span class="fint"><b>${esc(FINAL_NAME)}</b><span>${fmt(w.d)} · финальный квиз · итоги в 18:00</span></span>`
       : `<span class="num">${w.n===SECRET?'🎁':w.n}</span><span class="dt">${shortD(w.d)}</span>`;
-    return `<button class="tile c-${col}${big?' big':''}${w.final?' fin':''} ${st}${glow}" style="grid-area:${area}" data-open="${w.n}" aria-label="Окно ${w.n===SECRET?'секретное':w.n}, ${fmt(w.d)}${w.final?', итоговый тест':''}">
+    return `<button class="tile c-${col}${big?' big':''}${w.final?' fin':''} ${st}${glow}" style="grid-area:${area}" data-open="${w.n}" aria-label="Окно ${w.n===SECRET?'секретное':w.n}, ${fmt(w.d)}${w.final?', '+esc(FINAL_NAME):''}">
       ${inner}${extra}</button>`;
   }).join('');
 }
@@ -586,9 +588,9 @@ async function renderFinal(){
   const box=$('#final');
   if (!resultsVisible()){ box.innerHTML=''; return; }
   const m1=S.done[1], m15=S.done[15];
-  let h='<div class="final"><h3>🏁 Итоги календаря</h3>';
+  let h='<div class="final"><h3>🏆 Итоги календаря</h3>';
   if (m1 && m15) h+=`<p>Ваш результат: вход ${Math.round(m1.correct/m1.total*100)}% → финал ${Math.round(m15.correct/m15.total*100)}%</p>`;
-  else if (m15) h+=`<p>Ваш итоговый тест: ${Math.round(m15.correct/m15.total*100)}%</p>`;
+  else if (m15) h+=`<p>Ваш результат в финале «${esc(FINAL_NAME)}»: ${Math.round(m15.correct/m15.total*100)}%</p>`;
   const st = await loadStats();
   if (st && st.entryPct!=null && st.finalPct!=null) h+=`<p>Вся компания: вход ${st.entryPct}% → финал ${st.finalPct}%</p>`;
   /* Победитель — только по живым данным из таблицы (в режиме проверки — по любым) */
@@ -774,14 +776,16 @@ function draw(){
   /* Стартовый экран теста: таймер ещё не запущен */
   if (cur.mode==='intro'){
     const mins=Math.round(w.timed/60);
+    const btn = w.final ? 'Начать финал '+FINAL_ICON : 'Начать тест ⏱';
+    const word = w.final ? 'Квиз' : 'Тест';
     h+=media+`<p class="intro">${esc(w.intro)}</p>
      <div class="startbox"><div><b>${w.q.length}</b>вопросов</div><div><b>${mins}:00</b>минут максимум</div><div><b>${w.entry?'❄️❄️':'❄️+❄️'}</b>${w.entry?'за прохождение':'за ответ и 6+ верных'}</div></div>
      <ul class="sbl">
-      <li>Таймер запустится, когда вы нажмёте «Начать тест», и <b>не остановится</b>, даже если закрыть окно.</li>
-      <li>Когда время выйдет, тест завершится сам: засчитаются ответы, которые вы успели дать.</li>
+      <li>Таймер запустится, когда вы нажмёте «${esc(btn)}», и <b>не остановится</b>, даже если закрыть окно.</li>
+      <li>Когда время выйдет, ${word.toLowerCase()} завершится сам: засчитаются ответы, которые вы успели дать.</li>
       <li>Нажать «Проверить» можно раньше — как только ответите на все вопросы.</li>
      </ul>
-     <div class="foot"><button class="btn" data-act="start">Начать тест ⏱</button></div>`;
+     <div class="foot"><button class="btn" data-act="start">${esc(btn)}</button></div>`;
     $('#card').innerHTML=h; return;
   }
 
@@ -795,7 +799,7 @@ function draw(){
     h+=`<div class="foot"><button class="btn" data-act="submit" ${ready?'':'disabled'}>Проверить ✨</button>${ready?'':'<div class="muted" style="margin-top:6px">Ответьте на все вопросы</div>'}</div>`;
   } else {
     if (rec) h+=resHTML(rec);
-    if (w.thanks){ if (rec) h+=`<div class="fact">🎄 <b>Спасибо!</b> ${esc(w.thanks)}</div>`; }
+    if (w.thanks){ if (rec) h+=`<div class="fact">${w.final?FINAL_ICON:'🎄'} <b>Спасибо!</b> ${esc(w.thanks)}</div>`; }
     else if (w.fact){
       const fp = w.factPics ? galHTML(w.factPics.map(([f,cap])=>({f,cap})),'two',w.emoji,false) : '';
       h+=`<div class="fact">✨ <b>Фишка дня.</b> ${esc(w.fact)}${fp}</div>`;
@@ -913,6 +917,10 @@ document.addEventListener('keydown',e=>{
   if ($('#zoom').classList.contains('on')){ $('#zoom').classList.remove('on'); return; }
   if (cur) closeCard();
 });
+
+/* Название финала в правилах и подписях */
+document.querySelectorAll('.fn').forEach(el=>el.textContent=FINAL_NAME);
+document.querySelectorAll('.fi').forEach(el=>el.textContent=FINAL_ICON);
 
 function renderAll(){ renderPreview(); renderScene(); renderRoad(); renderMe(); renderToday(); renderGrid(); renderFinal(); }
 checkTimers();
