@@ -23,6 +23,7 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
 .scene{display:block;width:100%;height:auto;margin:10px 0 4px}
 .me{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:13px;margin:4px 0 10px}
 .me .pill{background:#fff;border:1.5px dashed var(--s);border-radius:20px;padding:5px 12px}
+.me .pill.code{border-color:var(--gold);font-family:"Courier New",monospace;font-weight:700;letter-spacing:1px}
 .me button{border:0;background:none;color:var(--r);cursor:pointer;font:inherit;text-decoration:underline}
 .tabs{display:flex;gap:6px;justify-content:center;margin:8px 0 14px;flex-wrap:wrap}
 .tabs button{border:2px solid var(--n);background:#fff;color:var(--n);border-radius:20px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}
@@ -138,7 +139,11 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
 .fact{background:#FFF6DE;border:2px dashed var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0;line-height:1.45}
 .foot{text-align:center;margin-top:14px}
 .form label{display:block;font-weight:700;margin:12px 0 4px}
+.form label small{font-weight:400;opacity:.75}
 .form input,.form select{width:100%;padding:10px;border-radius:10px;border:1.5px solid #D8CFBF;font:inherit;background:#fff;color:var(--n)}
+.form #fCode{text-transform:uppercase;font-family:"Courier New",monospace;letter-spacing:2px}
+.lhint{font-size:12px;opacity:.75;margin-top:4px;line-height:1.4}
+.codebox{background:#FFF6DE;border:1.5px dashed var(--gold);border-radius:12px;padding:4px 12px 10px;margin-top:14px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--n);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;z-index:80;pointer-events:none;text-align:center}
 .toast.on{opacity:1}
 .flake{position:fixed;top:-20px;z-index:90;pointer-events:none;animation:fall 2.2s linear forwards;color:#fff;text-shadow:0 0 4px var(--s)}
@@ -204,15 +209,15 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
     <h2>Правила</h2>
     <ul>
       <li><b>Каждый рабочий день в 10:00</b> открывается новое окно. На него нужно около 3 минут.</li>
-      <li><b>1 декабря</b> — входной тест. <b>21 декабря</b> — финал «<span class="fn"></span>» <span class="fi"></span>: последний квиз календаря, а вечером итоги.</li>
+      <li><b>1 декабря</b> — входной тест. <b>21 декабря</b> — финал «<span class="fn"></span>» <span class="fi"></span>: последний квиз календаря, а в <span class="rhm"></span> — итоги.</li>
       <li><b>На входной тест и финальный квиз — не больше 10 минут.</b> Таймер запускается кнопкой старта и не останавливается, даже если закрыть окно. Когда время выйдет, засчитаются ответы, которые вы успели дать.</li>
       <li><b>Пропустили окно?</b> Его можно догнать: окна 1-й недели — до 4.12, окна 2-й недели — до 11.12, окна 3-й недели и секретное окно — до 21.12. Потом окно можно только посмотреть с ответами 👀.</li>
       <li><b>Снежинки:</b> ❄️ за ответ и ещё ❄️, если верно больше половины. За входной тест всегда ❄️❄️. За секретное окно 🎁 18.12 — бонусная ❄️.</li>
       <li>По пятницам — <b>«Снежный квиз»</b>, повторение недели.</li>
-      <li>Каждое окно зажигает лампочку гирлянды, а снежинки украшают <b>ёлку вашего отдела</b>. Чем больше снежинок собрал отдел, тем наряднее его ёлка. Личных рейтингов нет.</li>
+      <li>Каждое окно зажигает лампочку гирлянды, а снежинки украшают <b>ёлку вашего отдела</b>. Чем больше снежинок собрал отдел, тем наряднее его ёлка. Каждый участник считается один раз. Личных рейтингов нет.</li>
       <li><b>Призы:</b> отделу, который соберёт больше всего снежинок, — подарки или командный завтрак. Всем, кто открыл 10 окон и больше, — розыгрыш по жребию.</li>
-      <li><b>Итоги</b> — 21.12 после 18:00 прямо здесь. Призы вручаем 22–25.12.</li>
-      <li>Прогресс хранится в этом браузере на этом устройстве. Открывайте календарь всегда с одного телефона или компьютера, лучше в Safari или Chrome.</li>
+      <li><b>Итоги</b> — 21.12 в <span class="rhm"></span> прямо здесь. Призы вручаем 22–25.12.</li>
+      <li><b>Другое устройство.</b> Вверху календаря рядом с вашим именем есть код 🔑. Чтобы продолжить на другом телефоне или компьютере, при входе выберите свой отдел и введите этот код — пройденные окна подтянутся сами, а снежинки не задвоятся.</li>
     </ul>
   </section>
 </div>
@@ -224,8 +229,14 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
   <p class="intro">Имя и отдел нужны, чтобы ваши снежинки попали на ёлку отдела. Личных рейтингов нет.</p>
   <label for="fName">Имя и фамилия</label>
   <input id="fName" maxlength="60" autocomplete="name" placeholder="Например, Анна Смирнова">
+  <div class="lhint">Пишите имя и фамилию одинаково на всех устройствах.</div>
   <label for="fDept">Отдел</label>
   <select id="fDept"></select>
+  <div class="codebox" id="codeBox">
+    <label for="fCode">Код участника <small>— если уже проходили календарь на другом устройстве</small></label>
+    <input id="fCode" maxlength="5" autocomplete="off" placeholder="Например, W11FA">
+    <div class="lhint">Код показан вверху календаря рядом с вашим именем (🔑) на первом устройстве. Пройденные окна подтянутся сами.</div>
+  </div>
   <div class="foot"><button class="btn" id="fGo">Начать ✨</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -236,7 +247,7 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwntsplMRqZ8F0jgJRelSH-UiPxVp7W9hB7_cdgllKJUgpJJliRAo49KSXf1PQqzwUo/exec'; // ← ссылка веб-приложения Google (/exec)
 const PREVIEW_KEY = 'magia';
 const DEPTS = ['Коммерция','Маркетинг','Закупки','HR','Склад','Логистика','Финслужба и бухгалтерия','R&D','Клиентский сервис','Руководство и другие'];
-const START = '2026-12-01', FINAL_DAY = '2026-12-21', RESULTS_HM = '18:00';
+const START = '2026-12-01', FINAL_DAY = '2026-12-21', RESULTS_HM = '17:00';   // ← время итогов 21.12
 const REGULAR = 15, SECRET = 16;
 const TEST_SECONDS = 600;   // ← лимит времени на входной тест и финальный квиз (10 минут)
 const TEST_VER = 2;         // версия вопросов теста
@@ -246,8 +257,21 @@ const FINAL_NAME = 'Зажги звезду', FINAL_ICON = '⭐';   // ← на�
 /* Ссылка на опубликованный CSV листа «Ёлки» (Файл → Поделиться → Опубликовать в интернете → лист «Ёлки» → CSV).
    Вставьте её между кавычками. Пока ссылки нет — показываются данные на 2 декабря, 14:00. */
 const TREES_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRHaMNJUvQghSPXQxpKy4aEl8fQtzlAmRi6za2PE-aA55C2STnABlrisg0YGDPe1Rj44HBG9_HoKSRo/pub?gid=1225999362&single=true&output=csv';
-/* Служебные ID: их снежинки не идут на ёлки */
+/* Служебные ID организаторов: их снежинки не идут на ёлки */
 const EXCLUDE_IDS = ['umx3kzjrfy8t7re','umx4cibreosbc2b','umx49o28y0k4oqj','umx77fouehbv67h'];
+/* Организаторы по имени и отделу: не идут на ёлки, даже если зайдут с нового устройства */
+const EXCLUDE_PEOPLE = [['Юлия Балабанова','Маркетинг'],['Julia Balabanova','Маркетинг'],['Максим Бородкин','HR'],['Макс Бородкин','HR']];
+/* Дубли: второй ID → основной ID того же человека. Человек и его окно считаются один раз */
+const SAME_PERSON = {
+  'umx7bybeg8gygpn':'umxdb1kurrsdhk2', 'umxh7w4g69zxxgm':'umxdb1kurrsdhk2',  // Коммерция, 3 устройства
+  'umx7ehdsqsjl4a2':'umx7efiey115w4j',                                       // Коммерция
+  'umx4kwllso6e548':'umx8ntij8v97d0z',                                       // Коммерция
+  'umxfrhgykm069my':'umx4kubpbdu1025',                                       // Закупки
+  'umx7wiybz9qiew4':'umxhliv65gzd2r6',                                       // Маркетинг
+  'umx611z1qc4ozwy':'umx4om1f7x98e4h',                                       // HR
+  'umxbyna0arj1obq':'umx6a9vcsyq1oig',                                       // HR
+  'umx3n97yt4hm03d':'umxh7es0u1pr91x'                                        // HR
+};
 /* Данные на 2.12, 14:00: отдел → [снежинки, участники] */
 const TREES_SNAPSHOT = {at:'2 декабря, 14:00', d:{
   'Коммерция':[45,12],'Склад':[11,3],'Финслужба и бухгалтерия':[8,2],'HR':[6,2],'Маркетинг':[6,2],
@@ -369,37 +393,37 @@ const WIN = [
  {n:12,d:'2026-12-16',dl:'2026-12-21',title:'Павербанки',game:'Выбери все верные',emoji:'🔋',img:'w12.jpg',
   intro:'Pride, Core, Grace — что чем отличается?',
   q:[
-   {t:'many',q:'У каких павербанков Qi2 указан в названии?',o:['PBN012 Pride 5K с Qi2','PBN022 Pride 10K с Qi2','PBN003 Core 5K','PBN005 Внешний аккумулятор 10K'],a:[0,1],e:'Qi2 в названии есть у обеих версий Pride.'},
+   {t:'many',q:'У каких павербанков Qi2 указан в названии?',o:['PBN012 Pride 5K','PBN022 Pride 10K','PBN003 Core 5K','PBN005 Внешний аккумулятор 10K'],a:[0,1],e:'Qi2 в названии есть у обеих версий Pride.'},
    {t:'one',q:'Что значит «5K» в названии павербанка?',o:['Ёмкость 5000 мАч','Мощность 5 Вт','5 портов','Цена 5 тыс. ₽'],a:0,e:'K — тысяча: 5K = 5000 мАч.'},
    {t:'one',q:'Какой павербанк есть в коллекции Бургунди?',o:['PBN024 Grace 5K Signature','PBN013 Core 10K','PBN022 Pride 10K','PBN007 для ноутбуков'],a:0,e:'PBN024 Grace 5K Signature — в разделе «Бургунди».'},
-   {t:'one',q:'Клиенту нужно заряжать ноутбук в поездке. Что предложить?',o:['PBN007 Внешний аккумулятор для ноутбуков','PBN012 Pride 5K','PBN003 Core 5K'],a:0,e:'PBN007 сделан для ноутбуков.'}
+   {t:'one',q:'Клиенту нужно заряжать ноутбук в поездке. Что предложить?',o:['PBN007 Gear 20K','PBN012 Pride 5K','PBN003 Core 5K'],a:0,e:'PBN007 сделан для ноутбуков.'}
   ],fact:'Pride есть в двух версиях, 5K и 10K, и обе с Qi2.'},
  {n:13,d:'2026-12-17',dl:'2026-12-21',title:'Автокиты',game:'Найди лишнее + Это или то',emoji:'🚗',img:'w13.jpg',
   intro:'Всё для телефона в машине.',
   q:[
-   {t:'one',q:'Найдите лишнее: что не автокит?',o:['PBN013 Core 10K','KIT011 Prime','KIT021 Prime с Geo','KIT031 Prime Pro Qi2'],a:0,e:'PBN013 — павербанк.'},
-   {t:'one',q:'Какой автокит указывает Qi2 в названии?',o:['KIT031 Prime Pro Qi2','KIT011 Prime','KIT002 Disk Черный'],a:0,e:'KIT031 — Prime Pro Qi2.'},
+   {t:'one',q:'Найдите лишнее: что не относится к авто?',o:['TIK013','KIT011 Prime','KIT021 Prime с Geo','KIT031 Prime Pro Qi2'],a:0,e:'TIK013 — не автомобильный товар. KIT011, KIT021 и KIT031 — автокиты серии Prime.'},
+   {t:'one',q:'Какой автокит указывает Qi2 в названии?',o:['KIT031 Prime Pro','KIT011 Prime','KIT002 Disk Черный'],a:0,e:'KIT031 — Prime Pro Qi2.'},
    {t:'match',q:'Соедините артикул и автокит',p:[['KIT002','Disk Черный'],['KIT011','Prime'],['KIT021','Prime с Geo'],['KIT031','Prime Pro Qi2']],e:'KIT002 — Disk, KIT011 — Prime, KIT021 — Prime с Geo, KIT031 — Prime Pro Qi2.'}
   ],fact:'Автомобильные зарядные устройства были ещё в первой линейке Magssory 2023 года. А в разделе «Адаптеры» есть CCH002 Автокомплект.'},
  {n:14,d:'2026-12-18',dl:'2026-12-21',title:'Бургунди и Тайный Санта',game:'Подарок для… + ❄️ квиз-блиц',emoji:'🎄',img:'w14.jpg',quiz:true,
   intro:'Бордовая коллекция, подарки коллегам и блиц по трём неделям.',
   q:[
    {t:'many',q:'Что есть в коллекции Бургунди?',o:['WCH093 Disc Ultra Signature Edition','PBN024 Grace 5K Signature','CBL011 Edge C 60W','ACL011 Duo','KIT031 Prime Pro Qi2','WCH017 Yoga для Samsung'],a:[0,1,2,3],e:'Станция, павербанк Grace, кабель Edge C 60W и кошелёк Duo — из бордовой коллекции.'},
-   {t:'one',q:'Тайный Санта: у коллеги Samsung. Что подарить?',o:['WCH053 Signature Edition для Samsung','WCH033 Signature Edition для Apple','WCH073 Signature Pro для Apple с Qi2'],a:0,e:'WCH053 — для Samsung.'},
+   {t:'one',q:'Тайный Санта: у коллеги Samsung. Что подарить?',o:['WCH053 Signature Edition','WCH033 Signature Edition','WCH073 Signature Pro'],a:0,e:'WCH053 — для Samsung.'},
    {t:'one',q:'Тайный Санта: коллега часто летает в командировки.',o:['ACL004 Багажная бирка','WCH025 Встраиваемая зарядка','ACM006 Держатель на дисплей'],a:0,e:'Бирка поможет не потерять чемодан.'},
    {t:'one',q:'Блиц: что значит «10K» у Pride 10K?',o:['10 000 мАч','10 Вт','10 часов работы'],a:0,e:'10K = 10 000 мАч.'},
-   {t:'one',q:'Блиц: что мощнее — Digit 65W или ACH011?',o:['ACH011 (67 Вт)','Digit 65W','Одинаково'],a:0,e:'67 Вт больше, чем 65W.'}
+   {t:'one',q:'Блиц: что мощнее?',o:['Сетевое зарядное устройство Magssory Nano Pro ACH011w','Сетевое зарядное устройство Magssory Digit ACH009b','Одинаково'],a:0,e:'Nano Pro (ACH011) — 67 Вт, а Digit (ACH009) — 65 Вт.'}
   ],fact:'В бордовой коллекции 12 товаров: от станции 3 в 1 до кабеля и кошельков.'},
- {n:16,d:'2026-12-18',dl:'2026-12-21',title:'Секретное окно',game:'Ответь клиенту ×3',emoji:'🎁',bonus:true,
-  intro:'Три настоящих запроса клиента. Что посоветуете? За это окно — бонусная ❄️.',
+ {n:16,d:'2026-12-18',dl:'2026-12-21',title:'Секретное окно',game:'Бонус ×3',emoji:'🎁',bonus:true,
+  intro:'Три бонусных вопроса: две станции 3 в 1 и один запрос клиента. За это окно — бонусная ❄️.',
   q:[
-   {t:'one',q:'«У меня iPhone, часы и AirPods. Еду в поездку, хочу одну зарядку на всё».',o:['WCH083 Станция 3 в 1 Fold Ultra','WCH015 Coin','CBL022 Edge C 240W','ACL004 Багажная бирка'],a:0,e:'Fold Ultra — станция 3 в 1, которая складывается.'},
-   {t:'one',q:'«У меня Samsung и Galaxy Watch, нужна станция на стол».',o:['WCH017 Yoga 3 в 1 для Samsung','WCH016 Yoga 3 в 1 для Apple','WCH033 Signature Edition для Apple','ACH005 Сетевое устройство мини'],a:0,e:'Для Samsung — WCH017.'},
-   {t:'one',q:'«Нужно зарядить ноутбук в дороге, розетки рядом нет».',o:['PBN007 Внешний аккумулятор для ноутбуков','ACH012 Сетевое 100 Вт','PBN012 Pride 5K','WCH015 Coin'],a:0,e:'Сетевому адаптеру нужна розетка, а аккумулятор для ноутбуков работает без неё.'}
+   {t:'one',q:'Какая модель 3 в 1 от Magssory имеет складной корпус, раскладывающийся на 180°, и выходную мощность 22 Вт?',o:['Yoga','Basketball','Flex','Fold Ultra'],a:2,e:'Flex: складной корпус раскладывается на 180°, выходная мощность — 22 Вт. Yoga, Basketball и Fold Ultra — тоже станции 3 в 1, но с другими характеристиками.'},
+   {t:'one',q:'«У меня Samsung и Galaxy Watch, нужна станция на стол».',o:['WCH017 Yoga 3 в 1','WCH016 Yoga 3 в 1','WCH033 Signature Edition','ACH005 Сетевое устройство мини'],a:0,e:'Для Samsung — WCH017.'},
+   {t:'one',keep:true,q:'Какой адаптер питания входит в комплект Signature Disc Pro?',o:['20 Вт','30 Вт','45 Вт','65 Вт'],a:1,e:'30 Вт. В комплект Signature Disc Pro входят адаптер mini GaN 30 Вт, магнитный кабель 1,2 м и кожаный кейс.'}
   ],fact:'Хороший совет начинается с вопроса: какой у вас телефон и где будете заряжать?'},
  {n:15,d:'2026-12-21',dl:'2026-12-21',title:FINAL_NAME,game:'Финальный квиз · 10 минут',emoji:FINAL_ICON,final:true,timed:TEST_SECONDS,
-  intro:'Последний день календаря и финальный квиз! 10 вопросов и 10 минут — вспомните всё, что узнали за декабрь. Каждый ответ добавит снежинок ёлке вашего отдела, а вечером в 18:00 — итоги и самая нарядная ёлка 🎄',
-  q:ENTRY,thanks:'Финал пройден, гирлянда горит! Спасибо, что прошли календарь вместе с нами. Итоги и самая нарядная ёлка — сегодня после 18:00 здесь же 🎄'}
+  intro:`Последний день календаря и финальный квиз! 10 вопросов и 10 минут — вспомните всё, что узнали за декабрь. Каждый ответ добавит снежинок ёлке вашего отдела, а в ${RESULTS_HM} — итоги и самая нарядная ёлка 🎄`,
+  q:ENTRY,thanks:`Финал пройден, гирлянда горит! Спасибо, что прошли календарь вместе с нами. Итоги и самая нарядная ёлка — сегодня в ${RESULTS_HM} здесь же 🎄`}
 ];
 
 /* Раскладка мозаики: строка-начало / колонка-начало / строка-конец / колонка-конец.
@@ -419,7 +443,7 @@ const ROAD = [
  {d:'2026-12-02',e:'2026-12-18',ic:'✨',t:'2–18 дек',s:'Окна 2–14'},
  {d:'2026-12-18',e:'2026-12-18',ic:'🎁',t:'18 дек',s:'Секретное окно'},
  {d:FINAL_DAY,e:FINAL_DAY,ic:FINAL_ICON,t:'21 дек',s:FINAL_NAME,key:true},
- {d:FINAL_DAY,e:FINAL_DAY,ic:'🏆',t:'21 дек, 18:00',s:'Итоги и призы',res:true}
+ {d:FINAL_DAY,e:FINAL_DAY,ic:'🏆',t:'21 дек, '+RESULTS_HM,s:'Итоги и призы',res:true}
 ];
 
 /* ===================== ВРЕМЯ И РЕЖИМЫ ===================== */
@@ -455,6 +479,8 @@ S.done = S.done || {}; S.pending = S.pending || []; S.timer = S.timer || {}; S.d
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} };
 /* В режиме проверки сбрасываем результаты теста со старыми вопросами */
 if (PREVIEW) WIN.filter(w=>w.timed).forEach(w=>{ const r=S.done[w.n]; if (r && r.v!==TEST_VER){ delete S.done[w.n]; delete S.timer[w.n]; delete S.draft[w.n]; } });
+/* Устройство с «лишним» ID переходит на основной ID человека */
+if (S.uid && SAME_PERSON[S.uid]){ S.uid = SAME_PERSON[S.uid]; save(); }
 
 /* ===================== УТИЛИТЫ ===================== */
 const $ = s => document.querySelector(s);
@@ -464,12 +490,28 @@ const mmss = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
 function hash(str){ let h = 2166136261; for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h,16777619); } return h>>>0; }
 function rng(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function order(n, key){ const a=[...Array(n).keys()]; const r=rng(hash(key)); for(let i=n-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2800); }
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),3200); }
 function snowBurst(){ for(let i=0;i<18;i++){ const f=document.createElement('div'); f.className='flake'; f.textContent='❄'; f.style.left=Math.random()*100+'vw'; f.style.fontSize=(12+Math.random()*16)+'px'; f.style.animationDelay=(Math.random()*.6)+'s'; document.body.appendChild(f); setTimeout(()=>f.remove(),3000); } }
 const pct = x => Math.round((x||0)*100) + '%';
 const totalSnow = () => Object.values(S.done).reduce((s,r)=>s+(r.snow||0),0);
 const doneCount = () => Object.keys(S.done).filter(k=>+k!==SECRET).length;
 function plural(n,a,b,c){ const m=n%10, h=n%100; return (m===1&&h!==11)?a:(m>=2&&m<=4&&(h<12||h>14))?b:c; }
+
+/* ---- один человек = один ID на любом устройстве ---- */
+/* Имя без учёта регистра, «ё», порядка слов и отчества */
+function normName(s){
+  let w = String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim().split(' ').filter(Boolean);
+  if (w.length>2){ const f=w.filter(x=>!/(вич|вна|ична|чна)$/.test(x)); if (f.length>=2) w=f; }
+  return w.sort().join(' ');
+}
+function personId(name,dept){ const k=normName(name)+'|'+dept; return 'p'+hash(k).toString(36)+hash('~'+k).toString(36); }
+function canon(id){ return SAME_PERSON[id] || id; }
+let EXCL=null;
+function excluded(id){
+  if (!EXCL) EXCL=new Set([...EXCLUDE_IDS, ...EXCLUDE_PEOPLE.map(([n,d])=>personId(n,d))]);
+  return EXCL.has(id) || EXCL.has(canon(id));
+}
+const myCode = () => (S.uid||'').slice(-5).toUpperCase();
 
 /* ---- фото товаров: сначала рядом с index.html, потом в папке img ---- */
 function picSrc(name){ return [encodeURI(name), encodeURI('img/'+name)]; }
@@ -541,6 +583,7 @@ function renderRoad(){
 function renderMe(){
   const pend = S.pending.length && !PREVIEW ? `<span class="sync">⏳ ответов ждут отправки: ${S.pending.length}</span>` : '';
   $('#me').innerHTML = S.uid ? `<span class="pill">${esc(S.name)} · ${esc(S.dept)} <button id="edit" title="Изменить">✎</button></span>
+   <span class="pill code" title="Введите этот код на другом устройстве, чтобы продолжить календарь">🔑 ${myCode()}</span>
    <span class="pill">❄️ ${totalSnow()}</span><span class="pill">окон ${doneCount()}/${REGULAR}${S.done[SECRET]?' + 🎁':''}</span>${pend}` : '';
   const e=$('#edit'); if(e) e.onclick=()=>showLogin(true);
 }
@@ -576,7 +619,7 @@ function renderGrid(){
     if (st==='missed') extra='<span class="eye">👀</span>';
     const glow = st==='today' && (w.d===today) ? ' today' : '';
     const inner = w.final
-      ? `<span class="num">${FINAL_ICON}</span><span class="fint"><b>${esc(FINAL_NAME)}</b><span>${fmt(w.d)} · финальный квиз · итоги в 18:00</span></span>`
+      ? `<span class="num">${FINAL_ICON}</span><span class="fint"><b>${esc(FINAL_NAME)}</b><span>${fmt(w.d)} · финальный квиз · итоги в ${RESULTS_HM}</span></span>`
       : `<span class="num">${w.n===SECRET?'🎁':w.n}</span><span class="dt">${shortD(w.d)}</span>`;
     return `<button class="tile c-${col}${big?' big':''}${w.final?' fin':''} ${st}${glow}" style="grid-area:${area}" data-open="${w.n}" aria-label="Окно ${w.n===SECRET?'секретное':w.n}, ${fmt(w.d)}${w.final?', '+esc(FINAL_NAME):''}">
       ${inner}${extra}</button>`;
@@ -587,10 +630,10 @@ function renderGrid(){
 async function renderFinal(){
   const box=$('#final');
   if (!resultsVisible()){ box.innerHTML=''; return; }
-  const m1=S.done[1], m15=S.done[15];
+  const m1=S.done[1], m15=S.done[15], ok=r=>r&&r.total;
   let h='<div class="final"><h3>🏆 Итоги календаря</h3>';
-  if (m1 && m15) h+=`<p>Ваш результат: вход ${Math.round(m1.correct/m1.total*100)}% → финал ${Math.round(m15.correct/m15.total*100)}%</p>`;
-  else if (m15) h+=`<p>Ваш результат в финале «${esc(FINAL_NAME)}»: ${Math.round(m15.correct/m15.total*100)}%</p>`;
+  if (ok(m1) && ok(m15)) h+=`<p>Ваш результат: вход ${Math.round(m1.correct/m1.total*100)}% → финал ${Math.round(m15.correct/m15.total*100)}%</p>`;
+  else if (ok(m15)) h+=`<p>Ваш результат в финале «${esc(FINAL_NAME)}»: ${Math.round(m15.correct/m15.total*100)}%</p>`;
   const st = await loadStats();
   if (st && st.entryPct!=null && st.finalPct!=null) h+=`<p>Вся компания: вход ${st.entryPct}% → финал ${st.finalPct}%</p>`;
   /* Победитель — только по живым данным из таблицы (в режиме проверки — по любым) */
@@ -624,31 +667,36 @@ function parseCSV(t){
   if (f!=='' || row.length){ row.push(f); rows.push(row); }
   return rows;
 }
-/* Живые данные из листа «Ёлки»; если ссылки нет или она не отвечает — данные на 2.12 */
+/* Живые данные из листа «Ёлки»; если ссылки нет или она не отвечает — данные на 2.12.
+   Каждый человек считается один раз (дубли объединены), каждое его окно — тоже один раз (первая попытка). */
 async function loadTrees(){
   if (TREES_CSV){
     try {
       const r=await fetch(TREES_CSV+(TREES_CSV.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
       if (r.ok){
-        const rows=parseCSV(await r.text());
-        const h=(rows[0]||[]).map(x=>x.trim().toLowerCase());
+        const all=parseCSV(await r.text());
+        const h=(all[0]||[]).map(x=>x.trim().toLowerCase());
         const iId=h.indexOf('id'), iD=h.indexOf('отдел'), iW=h.indexOf('окно'), iS=h.indexOf('снежинки');
         if (iId>=0 && iD>=0 && iW>=0 && iS>=0){
+          const rows=[];
+          all.slice(1).forEach(c=>{
+            const raw=(c[iId]||'').trim(), dept=(c[iD]||'').trim(), win=parseInt(c[iW],10), sn=parseInt(c[iS],10)||0;
+            if (!raw || !dept || !win || excluded(raw)) return;
+            rows.push({raw, id:canon(raw), dept, win, snow:sn});
+          });
           const seen=new Set(), by={};
-          rows.slice(1).forEach(c=>{
-            const id=(c[iId]||'').trim(), dept=(c[iD]||'').trim(), win=(c[iW]||'').trim(), sn=parseInt(c[iS],10)||0;
-            if (!id || !dept || EXCLUDE_IDS.includes(id)) return;
-            const k=id+'|'+win; if (seen.has(k)) return; seen.add(k);
-            const o=by[dept]||(by[dept]={snow:0,ids:new Set()}); o.snow+=sn; o.ids.add(id);
+          rows.forEach(x=>{
+            const k=x.id+'|'+x.win; if (seen.has(k)) return; seen.add(k);
+            const o=by[x.dept]||(by[x.dept]={snow:0,ids:new Set()}); o.snow+=x.snow; o.ids.add(x.id);
           });
           const d={}; Object.keys(by).forEach(k=>d[k]=[by[k].snow,by[k].ids.size]);
           const n=realNowMsk();
-          return {live:true, d, at:fmt(n.d)+', '+n.hm};
+          return {live:true, d, rows, at:fmt(n.d)+', '+n.hm};
         }
       }
     } catch(e){ /* нет связи — покажем данные на 2.12 */ }
   }
-  return {live:false, d:TREES_SNAPSHOT.d, at:TREES_SNAPSHOT.at};
+  return {live:false, d:TREES_SNAPSHOT.d, rows:[], at:TREES_SNAPSHOT.at};
 }
 function treeRows(d){
   const names=[...DEPTS, ...Object.keys(d).filter(k=>!DEPTS.includes(k))];
@@ -677,7 +725,25 @@ async function renderTrees(){
       <div class="tinfo"><b>${lead?'👑 ':''}${esc(d.dept)}</b><div class="bar"><i style="width:${pct(fill)}"></i></div>
       ${d.snow>0?`${d.snow} ❄️ · участников: ${d.people}`:'ждут первых снежинок'}</div></div>`;
    }).join('')+
-   '<p class="muted">Чем больше снежинок собрал отдел, тем наряднее его ёлка. У лидера — 👑 и золотая звезда. Личных рейтингов нет.</p>';
+   '<p class="muted">Чем больше снежинок собрал отдел, тем наряднее его ёлка. У лидера — 👑 и золотая звезда. Каждый участник и каждое его окно считаются один раз, даже если он заходил с нескольких устройств. Личных рейтингов нет.</p>';
+}
+
+/* ===================== СИНХРОНИЗАЦИЯ: ОКНА С ДРУГИХ УСТРОЙСТВ ===================== */
+/* Окна, которые этот человек уже прошёл на другом устройстве, отмечаются пройденными — пройти их второй раз нельзя */
+let syncing=false;
+async function syncDone(){
+  if (PREVIEW || !S.uid || syncing) return;
+  syncing=true;
+  try {
+    const t=await loadTrees(); if (!t.live) return;
+    const me=canon(S.uid); let added=0;
+    t.rows.forEach(r=>{
+      if (r.id!==me || !WIN.some(w=>w.n===r.win) || S.done[r.win]) return;
+      S.done[r.win]={remote:true, snow:r.snow, ts:Date.now()};
+      delete S.draft[r.win]; delete S.timer[r.win]; added++;
+    });
+    if (added){ save(); renderAll(); toast(`Подтянули окна с другого устройства: ${added} ✨`); }
+  } finally { syncing=false; }
 }
 
 /* ===================== ОКНО-КАРТОЧКА ===================== */
@@ -703,7 +769,7 @@ function tick(){
   if (!cur || cur.mode!=='play' || !cur.w.timed){ clearInterval(tickT); return; }
   const w=cur.w, left=timeLeft(w), s=Math.ceil(left/1000), el=$('#tmr');
   if (el){ el.querySelector('b').textContent=mmss(s); el.querySelector('.tm-bar i').style.width=(left/(w.timed*1000)*100).toFixed(1)+'%'; el.classList.toggle('warn',s<=60); }
-  if (left<=0){ clearInterval(tickT); finalize(w,cur.ans,true); cur.mode='done'; cur.ans=clone(S.done[w.n].ans); draw(); toast('⏱ Время вышло — засчитаны ваши ответы'); }
+  if (left<=0){ clearInterval(tickT); finalize(w,cur.ans,true); cur.mode='done'; const r=S.done[w.n]; cur.ans=r&&r.ans?clone(r.ans):cur.ans; draw(); toast('⏱ Время вышло — засчитаны ваши ответы'); }
 }
 function checkTimers(){
   WIN.forEach(w=>{ if (w.timed && S.timer[w.n] && !S.done[w.n] && timeLeft(w)<=0 && !(cur && cur.w===w)) finalize(w, S.draft[w.n]||blankAns(w), true, true); });
@@ -714,8 +780,8 @@ function openWin(n){
   const st=status(w);
   if (st==='locked'){ toast(`Окно откроется ${fmt(w.d)} в 10:00 ✨`); return; }
   const rec=S.done[n];
-  let mode = rec?'done':(st==='missed'?'missed':'play');
-  let ans = rec?clone(rec.ans):(st==='missed'?rightAns(w):(S.draft[n]?clone(S.draft[n]):blankAns(w)));
+  let mode = rec ? (rec.remote?'remote':'done') : (st==='missed'?'missed':'play');
+  let ans = rec ? (rec.remote?rightAns(w):clone(rec.ans)) : (st==='missed'?rightAns(w):(S.draft[n]?clone(S.draft[n]):blankAns(w)));
   if (mode==='play' && w.timed){
     if (!S.timer[n]) mode='intro';
     else if (timeLeft(w)<=0){ finalize(w,ans,true,true); mode='done'; ans=clone(S.done[n].ans); }
@@ -792,13 +858,13 @@ function draw(){
   if (cur.mode==='play' && w.timed) h+=timerHTML();
   else h+=media+`<p class="intro">${esc(w.intro)}</p>`;
   if (cur.mode==='missed') h+='<div class="res">👀 Это окно уже закрыто. Можно посмотреть верные ответы, но снежинок за него не будет.</div>';
-  if (cur.mode==='done' && rec) h+=resHTML(rec);
+  if ((cur.mode==='done' || cur.mode==='remote') && rec) h+=resHTML(rec);
   h+=w.q.map((q,i)=>qHTML(q,i)).join('');
   if (cur.mode==='play'){
     const ready=w.q.every((q,i)=>answered(q,cur.ans[i]));
     h+=`<div class="foot"><button class="btn" data-act="submit" ${ready?'':'disabled'}>Проверить ✨</button>${ready?'':'<div class="muted" style="margin-top:6px">Ответьте на все вопросы</div>'}</div>`;
   } else {
-    if (rec) h+=resHTML(rec);
+    if (rec && !rec.remote) h+=resHTML(rec);
     if (w.thanks){ if (rec) h+=`<div class="fact">${w.final?FINAL_ICON:'🎄'} <b>Спасибо!</b> ${esc(w.thanks)}</div>`; }
     else if (w.fact){
       const fp = w.factPics ? galHTML(w.factPics.map(([f,cap])=>({f,cap})),'two',w.emoji,false) : '';
@@ -809,6 +875,7 @@ function draw(){
   $('#card').innerHTML=h;
 }
 function resHTML(rec){
+  if (rec.remote) return `<div class="res">✅ Это окно вы уже прошли на другом устройстве · ${'❄️'.repeat(rec.snow||0)}<br>Ниже — верные ответы для повторения.</div>`;
   let t='';
   if (rec.timeUp) t='<br>⏱ Время вышло — засчитаны ответы, которые вы успели дать.';
   else if (rec.sec) t=`<br>⏱ Время прохождения: ${mmss(rec.sec)}`;
@@ -855,16 +922,35 @@ addEventListener('online',flush);
 function showLogin(edit){
   $('#fDept').innerHTML='<option value="">— выберите отдел —</option>'+DEPTS.map(d=>`<option ${S.dept===d?'selected':''}>${esc(d)}</option>`).join('');
   $('#fName').value=S.name||'';
+  $('#fCode').value='';
+  $('#codeBox').hidden=!!edit;
   $('#login').classList.add('on');
   $('#fGo').textContent = edit ? 'Сохранить' : 'Начать ✨';
 }
-$('#fGo').onclick=()=>{
+$('#fGo').onclick=async ()=>{
+  const btn=$('#fGo');
   const name=$('#fName').value.trim().replace(/\s+/g,' '), dept=$('#fDept').value;
-  if (name.length<2){ toast('Введите имя'); return; }
+  const code=($('#fCode').value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  if (name.length<2){ toast('Введите имя и фамилию'); return; }
   if (!dept){ toast('Выберите отдел'); return; }
-  if (!S.uid) S.uid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  if (!S.uid){
+    if (code){
+      /* Продолжение с другого устройства по коду участника */
+      if (code.length!==5){ toast('Код — 5 символов, он показан вверху календаря на первом устройстве'); return; }
+      btn.disabled=true; btn.textContent='Ищем код…';
+      const t=await loadTrees();
+      btn.disabled=false; btn.textContent='Начать ✨';
+      if (!t.live){ toast('Нет связи с таблицей. Проверьте интернет и попробуйте ещё раз'); return; }
+      const ids=[...new Set(t.rows.filter(r=>r.dept===dept && (r.raw.slice(-5)===code || r.id.slice(-5)===code)).map(r=>r.id))];
+      if (ids.length!==1){ toast(ids.length?'Код подходит нескольким участникам — напишите организаторам':'Код не найден. Проверьте код и отдел'); return; }
+      S.uid=ids[0];
+    } else {
+      if (normName(name).split(' ').length<2){ toast('Введите имя и фамилию — так календарь узнает вас на любом устройстве'); return; }
+      S.uid=personId(name,dept);
+    }
+  }
   S.name=name; S.dept=dept; save();
-  $('#login').classList.remove('on'); renderAll();
+  $('#login').classList.remove('on'); renderAll(); syncDone();
 };
 
 /* ===================== ПРЕВЬЮ ===================== */
@@ -918,17 +1004,20 @@ document.addEventListener('keydown',e=>{
   if (cur) closeCard();
 });
 
-/* Название финала в правилах и подписях */
+/* Название финала и время итогов в правилах и подписях */
 document.querySelectorAll('.fn').forEach(el=>el.textContent=FINAL_NAME);
 document.querySelectorAll('.fi').forEach(el=>el.textContent=FINAL_ICON);
+document.querySelectorAll('.rhm').forEach(el=>el.textContent=RESULTS_HM);
 
 function renderAll(){ renderPreview(); renderScene(); renderRoad(); renderMe(); renderToday(); renderGrid(); renderFinal(); }
 checkTimers();
 renderAll();
 if (!S.uid) showLogin(false);
 flush();
+syncDone();
 setInterval(checkTimers,15000);
 setInterval(()=>{ renderRoad(); renderToday(); renderGrid(); },60000);
+setInterval(syncDone,10*60000);
 </script>
 </body>
 </html>
