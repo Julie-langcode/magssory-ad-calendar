@@ -217,7 +217,7 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
       <li>Каждое окно зажигает лампочку гирлянды, а снежинки украшают <b>ёлку вашего отдела</b>. Чем больше снежинок собрал отдел, тем наряднее его ёлка. Каждый участник считается один раз. Личных рейтингов нет.</li>
       <li><b>Призы:</b> отделу, который соберёт больше всего снежинок, — подарки или командный завтрак. Всем, кто открыл 10 окон и больше, — розыгрыш по жребию.</li>
       <li><b>Итоги</b> — 21.12 в <span class="rhm"></span> прямо здесь. Призы вручаем 22–25.12.</li>
-      <li><b>Другое устройство.</b> Вверху календаря рядом с вашим именем есть код 🔑. Чтобы продолжить на другом телефоне или компьютере, при входе выберите свой отдел и введите этот код — пройденные окна подтянутся сами, а снежинки не задвоятся.</li>
+      <li><b>Другое устройство.</b> Чтобы продолжить на другом телефоне или компьютере, введите те же имя, фамилию и отдел — пройденные окна подтянутся из таблицы сами, а снежинки не задвоятся. Если не получилось, введите код 🔑: он вверху календаря рядом с вашим именем.</li>
     </ul>
   </section>
 </div>
@@ -229,13 +229,13 @@ h1{margin:2px 0 0;text-align:center;font-family:"Segoe Script","Brush Script MT"
   <p class="intro">Имя и отдел нужны, чтобы ваши снежинки попали на ёлку отдела. Личных рейтингов нет.</p>
   <label for="fName">Имя и фамилия</label>
   <input id="fName" maxlength="60" autocomplete="name" placeholder="Например, Анна Смирнова">
-  <div class="lhint">Пишите имя и фамилию одинаково на всех устройствах.</div>
+  <div class="lhint">Уже проходили календарь на другом устройстве? Введите те же имя, фамилию и отдел — пройденные окна вернутся сами.</div>
   <label for="fDept">Отдел</label>
   <select id="fDept"></select>
   <div class="codebox" id="codeBox">
-    <label for="fCode">Код участника <small>— если уже проходили календарь на другом устройстве</small></label>
+    <label for="fCode">Код участника <small>— если имя и отдел не вернули ваши окна</small></label>
     <input id="fCode" maxlength="5" autocomplete="off" placeholder="Например, W11FA">
-    <div class="lhint">Код показан вверху календаря рядом с вашим именем (🔑) на первом устройстве. Пройденные окна подтянутся сами.</div>
+    <div class="lhint">Код показан вверху календаря рядом с вашим именем (🔑) на первом устройстве.</div>
   </div>
   <div class="foot"><button class="btn" id="fGo">Начать ✨</button></div>
 </div></div>
@@ -266,12 +266,60 @@ const SAME_PERSON = {
   'umx7bybeg8gygpn':'umxdb1kurrsdhk2', 'umxh7w4g69zxxgm':'umxdb1kurrsdhk2',  // Коммерция, 3 устройства
   'umx7ehdsqsjl4a2':'umx7efiey115w4j',                                       // Коммерция
   'umx4kwllso6e548':'umx8ntij8v97d0z',                                       // Коммерция
+  'p6f3gb5ozlkv1':'umx4m1rlyectoya',                                         // Коммерция, новый ID 16.12
   'umxfrhgykm069my':'umx4kubpbdu1025',                                       // Закупки
   'umx7wiybz9qiew4':'umxhliv65gzd2r6',                                       // Маркетинг
   'umx611z1qc4ozwy':'umx4om1f7x98e4h',                                       // HR
   'umxbyna0arj1obq':'umx6a9vcsyq1oig',                                       // HR
   'umx3n97yt4hm03d':'umxh7es0u1pr91x'                                        // HR
 };
+/* Участники, которые начали календарь до 16.12: имя · отдел · основной ID.
+   Если человек зайдёт с нового устройства и введёт те же имя и отдел, сайт вернёт ему этот ID,
+   а пройденные окна подтянутся из таблицы. Регистр, «ё», порядок слов и отчество не важны. */
+const KNOWN = [
+ ['Семен Сергиенко','Коммерция','umx4kryrkrw11fa'],
+ ['Екатерина Пронина','Коммерция','umx8ntij8v97d0z'],
+ ['Артур Лазарев','Коммерция','umx4m1rlyectoya'],
+ ['Татьяна Ганева','Коммерция','umx4mw3ujv88hfg'],
+ ['Арндт','Коммерция','umx4sn4o2tgvkrp'],
+ ['Павел Емельянов','Коммерция','umx4smk4yzig2pz'],
+ ['Дамира Хасанова','Коммерция','umx5tjvh0l6alnb'],
+ ['Игорь Статных','Коммерция','umx5to9wxaow3vx'],
+ ['Татьяна Стрелец','Коммерция','umx5tuhcktftcbw'],
+ ['Елена Мошкарова','Коммерция','umx5ucgp2ymr8mp'],
+ ['Евгения Сапегина','Коммерция','umx5u9a4887v8rq'],
+ ['Роман Малых','Коммерция','umx6071je4ypyha'],
+ ['Александр Грачев','Коммерция','umxdb1kurrsdhk2'],
+ ['Артём Налбандян','Коммерция','umx7efiey115w4j'],
+ ['Вероника Бабаева','Коммерция','umx4tl3o6w2ssdi'],
+ ['Альбина Миннебаева','Коммерция','umxiqucw57kjbgy'],
+ ['Мария Ершова','Маркетинг','umx4ku6ycisvak7'],
+ ['Анна Демидова','Маркетинг','umx4s6epd812vrd'],
+ ['Виталий','Маркетинг','umx5snjdzp7iy50'],
+ ['Анна Асеева','Маркетинг','umx7bhma55y2bsy'],
+ ['Дмитрий Богданов','Маркетинг','umxhliv65gzd2r6'],
+ ['Виктория Диденко','Маркетинг','umx8r5wvj1fmobo'],
+ ['Наталья Тарычева','Маркетинг','umxobebp3h5lqa2'],
+ ['Татьяна Насонова','Маркетинг','umx7od67o39zej0'],
+ ['Фаина','HR','umxh7es0u1pr91x'],
+ ['Фаина Фридман','HR','umxh7es0u1pr91x'],
+ ['Настя Тюменцева','HR','umx4om1f7x98e4h'],
+ ['Анастасия Тюменцева','HR','umx4om1f7x98e4h'],
+ ['Наталья Санникова','HR','umx6a9vcsyq1oig'],
+ ['Любовь','Закупки','umx4kubpbdu1025'],
+ ['Алексей Богомолов','Склад','umx4ksb1u7apygy'],
+ ['Геннадий Белкин','Склад','umx4l4r6db8jtkm'],
+ ['Алексей Ендржеевский','Склад','umx5x0drtt9mcjf'],
+ ['Динара Абубакирова','Финслужба и бухгалтерия','umx4mwz1jfoci8k'],
+ ['Ольга Федотова','Финслужба и бухгалтерия','umx4s2yp67jsosn'],
+ ['Алевтина Фадеева','Финслужба и бухгалтерия','umxd0audg68kpry'],
+ ['Александра Никифорова','Финслужба и бухгалтерия','umxfrd1vlvlvjcv'],
+ ['Полина Иванова','R&D','umx4qwv818e993n'],
+ ['Дарья Тимченко','Клиентский сервис','umx4teudq56ro5y'],
+ ['Мария Деева','Клиентский сервис','umx53gsgxa0ls4q'],
+ ['Юлия Паутова','Логистика','umx67ybvk6jnyke'],
+ ['Дмитрий Бородкин','Руководство и другие','umxhpgumb5b77qq']
+];
 /* Данные на 2.12, 14:00: отдел → [снежинки, участники] */
 const TREES_SNAPSHOT = {at:'2 декабря, 14:00', d:{
   'Коммерция':[45,12],'Склад':[11,3],'Финслужба и бухгалтерия':[8,2],'HR':[6,2],'Маркетинг':[6,2],
@@ -400,8 +448,10 @@ const WIN = [
    {t:'one',q:'Какой павербанк есть в коллекции Бургунди?',o:['PBN024 Grace 5K Signature','PBN013 Core 10K','PBN022 Pride 10K','PBN007 Gear 20K'],a:0,e:'PBN024 Grace 5K Signature — в разделе «Бургунди».'},
    {t:'one',q:'Клиенту нужно заряжать ноутбук в поездке. Что предложить?',o:['PBN007 Gear 20K','PBN012 Pride 5K','PBN003 Core 5K'],a:0,e:'PBN007 сделан для ноутбуков.'}
   ],fact:'Pride есть в двух версиях, 5K и 10K, и обе с Qi2.'},
- {n:13,d:'2026-12-17',dl:'2026-12-21',title:'Автокиты',game:'Найди лишнее + Это или то',emoji:'🚗',img:'w13.jpg',
-  intro:'Всё для телефона в машине.',
+ {n:13,d:'2026-12-17',dl:'2026-12-21',title:'Автокиты',game:'Найди лишнее + Это или то',emoji:'🚗',
+  pics:['KIT031.png','KIT021.png','KIT002.png'],
+  factPics:[['KIT031.png','KIT031 · Prime Pro Qi2'],['KIT021.png','KIT021 · Prime с Geo'],['KIT002.png','KIT002 · Disk Черный']],
+  intro:'Всё для телефона в машине. Рассмотрите три автокита на фото, а потом ответьте на вопросы.',
   q:[
    {t:'one',q:'Найдите лишнее: что не относится к авто?',o:['TIK013','KIT011 Prime','KIT021 Prime с Geo','KIT031 Prime Pro Qi2'],a:0,e:'TIK013 — не автомобильный товар. KIT011, KIT021 и KIT031 — автокиты серии Prime.'},
    {t:'one',q:'Какой автокит указывает Qi2 в названии?',o:['KIT031 Prime Pro','KIT011 Prime','KIT002 Disk Черный'],a:0,e:'KIT031 — Prime Pro Qi2.'},
@@ -479,10 +529,10 @@ function resultsVisible(){ if (ALL_OPEN) return true; const t = nowMsk(); return
 let S = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e){ return {}; } })();
 S.done = S.done || {}; S.pending = S.pending || []; S.timer = S.timer || {}; S.draft = S.draft || {};
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} };
+/* Просим браузер не удалять сохранённый прогресс */
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); } catch(e){}
 /* В режиме проверки сбрасываем результаты теста со старыми вопросами */
 if (PREVIEW) WIN.filter(w=>w.timed).forEach(w=>{ const r=S.done[w.n]; if (r && r.v!==TEST_VER){ delete S.done[w.n]; delete S.timer[w.n]; delete S.draft[w.n]; } });
-/* Устройство с «лишним» ID переходит на основной ID человека */
-if (S.uid && SAME_PERSON[S.uid]){ S.uid = SAME_PERSON[S.uid]; save(); }
 
 /* ===================== УТИЛИТЫ ===================== */
 const $ = s => document.querySelector(s);
@@ -507,13 +557,40 @@ function normName(s){
   return w.sort().join(' ');
 }
 function personId(name,dept){ const k=normName(name)+'|'+dept; return 'p'+hash(k).toString(36)+hash('~'+k).toString(36); }
-function canon(id){ return SAME_PERSON[id] || id; }
+/* Новый ID, созданный по имени участника из списка KNOWN, автоматически объединяется с его прежним ID */
+let AUTO=null;
+function canon(id){
+  if (!AUTO){ AUTO={}; KNOWN.forEach(([n,d,k])=>{ const p=personId(n,d); if (!SAME_PERSON[p]) AUTO[p]=k; }); }
+  return SAME_PERSON[id] || AUTO[id] || id;
+}
+/* Поиск прежнего ID по имени и отделу: подходит, если совпадают все слова имени из списка
+   (так «Любовь» найдётся и по «Любовь + фамилия»). Нужен ровно один кандидат. */
+function findKnown(name,dept){
+  const iw=normName(name).split(' ').filter(Boolean); if (!iw.length) return null;
+  const ids=new Set();
+  KNOWN.forEach(([n,d,k])=>{
+    if (d!==dept) return;
+    const kw=normName(n).split(' ').filter(Boolean);
+    if (kw.every(w=>iw.includes(w)) || (iw.length>=2 && iw.every(w=>kw.includes(w)))) ids.add(k);
+  });
+  return ids.size===1 ? [...ids][0] : null;
+}
 let EXCL=null;
 function excluded(id){
   if (!EXCL) EXCL=new Set([...EXCLUDE_IDS, ...EXCLUDE_PEOPLE.map(([n,d])=>personId(n,d))]);
   return EXCL.has(id) || EXCL.has(canon(id));
 }
 const myCode = () => (S.uid||'').slice(-5).toUpperCase();
+
+/* Устройство с «лишним» или новым ID переходит на основной ID человека */
+function fixId(){
+  if (!S.uid) return false;
+  let id=canon(S.uid);
+  if (id===S.uid && S.uid[0]==='p' && S.name && S.dept){ const k=findKnown(S.name,S.dept); if (k) id=k; }
+  if (id!==S.uid){ S.uid=id; save(); return true; }
+  return false;
+}
+fixId();
 
 /* ---- фото товаров: сначала рядом с index.html, потом в папке img ---- */
 function picSrc(name){ return [encodeURI(name), encodeURI('img/'+name)]; }
@@ -731,7 +808,7 @@ async function renderTrees(){
 }
 
 /* ===================== СИНХРОНИЗАЦИЯ: ОКНА С ДРУГИХ УСТРОЙСТВ ===================== */
-/* Окна, которые этот человек уже прошёл на другом устройстве, отмечаются пройденными — пройти их второй раз нельзя */
+/* Окна, которые этот человек уже прошёл (на этом или другом устройстве, под любым своим ID), отмечаются пройденными */
 let syncing=false;
 async function syncDone(){
   if (PREVIEW || !S.uid || syncing) return;
@@ -744,7 +821,7 @@ async function syncDone(){
       S.done[r.win]={remote:true, snow:r.snow, ts:Date.now()};
       delete S.draft[r.win]; delete S.timer[r.win]; added++;
     });
-    if (added){ save(); renderAll(); toast(`Подтянули окна с другого устройства: ${added} ✨`); }
+    if (added){ save(); renderAll(); toast(`Восстановили пройденные окна из таблицы: ${added} ✨`); }
   } finally { syncing=false; }
 }
 
@@ -877,7 +954,7 @@ function draw(){
   $('#card').innerHTML=h;
 }
 function resHTML(rec){
-  if (rec.remote) return `<div class="res">✅ Это окно вы уже прошли на другом устройстве · ${'❄️'.repeat(rec.snow||0)}<br>Ниже — верные ответы для повторения.</div>`;
+  if (rec.remote) return `<div class="res">✅ Это окно вы уже прошли · ${'❄️'.repeat(rec.snow||0)}<br>Ниже — верные ответы для повторения.</div>`;
   let t='';
   if (rec.timeUp) t='<br>⏱ Время вышло — засчитаны ответы, которые вы успели дать.';
   else if (rec.sec) t=`<br>⏱ Время прохождения: ${mmss(rec.sec)}`;
@@ -935,6 +1012,7 @@ $('#fGo').onclick=async ()=>{
   const code=($('#fCode').value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   if (name.length<2){ toast('Введите имя и фамилию'); return; }
   if (!dept){ toast('Выберите отдел'); return; }
+  let back=false;
   if (!S.uid){
     if (code){
       /* Продолжение с другого устройства по коду участника */
@@ -945,14 +1023,19 @@ $('#fGo').onclick=async ()=>{
       if (!t.live){ toast('Нет связи с таблицей. Проверьте интернет и попробуйте ещё раз'); return; }
       const ids=[...new Set(t.rows.filter(r=>r.dept===dept && (r.raw.slice(-5)===code || r.id.slice(-5)===code)).map(r=>r.id))];
       if (ids.length!==1){ toast(ids.length?'Код подходит нескольким участникам — напишите организаторам':'Код не найден. Проверьте код и отдел'); return; }
-      S.uid=ids[0];
+      S.uid=ids[0]; back=true;
     } else {
       if (normName(name).split(' ').length<2){ toast('Введите имя и фамилию — так календарь узнает вас на любом устройстве'); return; }
-      S.uid=personId(name,dept);
+      const known=findKnown(name,dept);
+      S.uid = known || personId(name,dept);
+      back=!!known;
     }
   }
   S.name=name; S.dept=dept; save();
-  $('#login').classList.remove('on'); renderAll(); syncDone();
+  fixId();
+  $('#login').classList.remove('on'); renderAll();
+  if (back) toast('С возвращением! Подтягиваем ваши окна из таблицы…');
+  syncDone();
 };
 
 /* ===================== ПРЕВЬЮ ===================== */
@@ -1023,3 +1106,6 @@ setInterval(syncDone,10*60000);
 </script>
 </body>
 </html>
+```
+
+
